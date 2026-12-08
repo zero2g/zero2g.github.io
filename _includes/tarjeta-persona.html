@@ -1,0 +1,32 @@
+{%- comment -%}
+  Tarjeta del mosaico del equipo: por delante la foto con velo naranja y el nombre;
+  al pasar el cursor (o tocarla en el móvil) gira y muestra la descripción.
+{%- endcomment -%}
+{%- assign per = include.persona -%}
+{%- if include.lang == "en" -%}
+  {%- assign rol = per.role_en -%}{%- assign bio = per.bio_en -%}
+{%- else -%}
+  {%- assign rol = per.role -%}{%- assign bio = per.bio -%}
+{%- endif -%}
+<article class="tarjeta" tabindex="0" aria-label="{{ per.name }}, {{ rol }}">
+  <div class="tarjeta-giro">
+    <div class="tarjeta-frente">
+      {% if per.photo and per.photo != "" %}
+        <img src="{{ per.photo | relative_url }}" alt="" loading="lazy">
+      {% else %}
+        {% assign partes = per.name | split: " " %}
+        <span class="tarjeta-iniciales" aria-hidden="true">{{ partes[0] | slice: 0 }}{{ partes[1] | slice: 0 }}</span>
+      {% endif %}
+      <span class="tarjeta-velo" aria-hidden="true"></span>
+      <div class="tarjeta-nombre">
+        <h3>{{ per.name }}</h3>
+        <p>{{ rol }}</p>
+      </div>
+    </div>
+    <div class="tarjeta-dorso">
+      <h3>{{ per.name }}</h3>
+      <p class="tarjeta-rol">{{ rol }}</p>
+      <div class="tarjeta-bio">{{ bio | markdownify }}</div>
+    </div>
+  </div>
+</article>

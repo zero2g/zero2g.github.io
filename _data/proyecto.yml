@@ -1,4 +1,9 @@
-# Datos generales del proyecto: aparecen en la cabecera, el pie y la página de contacto.
+# Datos generales del grupo y del proyecto actual: aparecen en la cabecera, el pie y la página de contacto.
+
+# Nombre del grupo (cabecera de la web)
+grupo: "zero2g"
+
+# Proyecto actual
 # Los campos con "es:" y "en:" tienen versión en cada idioma.
 
 nombre: "EMERGIA"
