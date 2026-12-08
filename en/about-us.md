@@ -1,14 +1,16 @@
 ---
+lang: en
+ref: sobre-nosotros
+permalink: /en/about-us/
 title: About us
 etiqueta: The people behind EMERGIA
-permalink: /about-us/
 ---
 
 ## The team behind EMERGIA
 
 The EMERGIA project, led by the University of Seville, is driven by a multidisciplinary network of researchers, academic institutions, and emerging talent.
 
-<p><a class="boton" href="{{ '/team/' | relative_url }}">Show the team</a></p>
+<p><a class="boton" href="{{ '/en/team/' | relative_url }}">Show the team</a></p>
 
 ## The collaborators
 
@@ -19,4 +21,4 @@ This fresh perspective is enriched by a wide network of partners, working togeth
 - **International experts:** University of Genoa (UNIGE, Italy), University College London (UCL, United Kingdom), Delft University of Technology (TU Delft, Netherlands), National Autonomous University of Mexico (UNAM, Mexico), and University of Porto (U.PORTO, Portugal).
 - **National partners:** University of Granada, Technical University of Madrid (UPM), and University of Huelva.
 
-<p><a class="boton" href="{{ '/collaborators/' | relative_url }}">Show the collaborators</a></p>
+<p><a class="boton" href="{{ '/en/collaborators/' | relative_url }}">Show the collaborators</a></p>

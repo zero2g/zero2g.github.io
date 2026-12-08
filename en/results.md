@@ -1,8 +1,10 @@
 ---
+lang: en
+ref: resultados
+permalink: /en/results/
 title: Results
 etiqueta: Project outcomes & key findings
 entradilla: The EMERGIA project has yielded significant insights into the seismic behavior of mid-century social housing. Our findings not only highlight critical structural vulnerabilities but also provide tangible methodologies, open-source tools, and sustainable strategies to mitigate these risks and support urban regeneration.
-permalink: /results/
 ---
 
 ## Urban exposure & GIS databases
@@ -40,5 +42,5 @@ This spin-off applies EMERGIA's holistic regeneration approach to update the loc
 
 Whether you are a fellow researcher, an urban planner, or a professional interested in seismic vulnerability and sustainable urban regeneration, we welcome the opportunity to connect. If you would like deeper insights into our methodologies, access to our tools, or wish to explore potential academic or institutional collaborations, please do not hesitate to reach out.
 
-<a class="boton" href="{{ '/contact/' | relative_url }}">Contact us</a>
+<a class="boton" href="{{ '/en/contact/' | relative_url }}">Contact us</a>
 </aside>

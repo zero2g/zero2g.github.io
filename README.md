@@ -10,11 +10,13 @@ Web estática generada con [Jekyll](https://jekyllrb.com). El contenido está en
 
 | Carpeta / archivo | Qué contiene |
 |---|---|
-| `index.md`, `project.md`, `results.md`, `about-us.md`, `contact.html` | Textos de cada página |
-| `_publicaciones/` | Un archivo por publicación (artículos, TFG/TFM y otros) |
-| `_personas/` | Un archivo por miembro del equipo o colaborador |
+| `index.md`, `proyecto.md`, `resultados.md`, `sobre-nosotros.md`, `contacto.html`… | Páginas en español (versión principal) |
+| `en/` | Las mismas páginas en inglés |
+| `_data/textos.yml` | Textos fijos de las plantillas en los dos idiomas |
+| `_publicaciones/` | Un archivo por publicación (artículos, TFG/TFM y otros), con resumen en los dos idiomas |
+| `_personas/` | Un archivo por miembro del equipo o colaborador, con biografía en los dos idiomas |
 | `_data/proyecto.yml` | Contacto, financiación y logos |
-| `_data/menu.yml` | Menú principal |
+| `_data/menu.yml` | Menú principal (español e inglés) |
 | `_layouts/`, `_includes/` | Plantillas: cabecera, menú, pie, fichas |
 | `_sass/_variables.scss` | Colores, tipografías y tamaños |
 | `assets/` | CSS e imágenes |

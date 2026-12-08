@@ -4,9 +4,10 @@
 # ------------------------------------------------------------------
 title: "EMERGIA · EMC21_00255"
 description: >-
-  Scientific research for the assessment and mitigation of seismic risk in the
-  social housing stock of Andalusia (1950–1975).
-lang: en
+  Investigación científica para la evaluación y mitigación del riesgo sísmico en
+  el parque de vivienda social de Andalucía (1950–1975).
+# Idioma principal: español (raíz de la web). La versión inglesa está en /en/.
+lang: es
 url: "https://zero2g.github.io"
 baseurl: ""
 
@@ -19,7 +20,9 @@ collections:
 
 defaults:
   - scope: { path: "" }
-    values: { layout: page }
+    values: { layout: page, lang: es }
+  - scope: { path: "en" }
+    values: { lang: en }
 
 plugins:
   - jekyll-seo-tag

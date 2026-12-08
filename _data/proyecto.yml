@@ -1,10 +1,17 @@
 # Datos generales del proyecto: aparecen en la cabecera, el pie y la página de contacto.
+# Los campos con "es:" y "en:" tienen versión en cada idioma.
 
 nombre: "EMERGIA"
 codigo: "EMC21_00255"
-titulo_largo: "Seismic vulnerability of social housing neighborhoods in Andalusia (1950–1975)"
-institucion: "Universidad de Sevilla"
-periodo: "January 2023 – December 2026"
+titulo_largo:
+  es: "Vulnerabilidad sísmica de las barriadas de vivienda social en Andalucía (1950–1975)"
+  en: "Seismic vulnerability of social housing neighborhoods in Andalusia (1950–1975)"
+institucion:
+  es: "Universidad de Sevilla"
+  en: "University of Seville"
+periodo:
+  es: "Enero de 2023 – diciembre de 2026"
+  en: "January 2023 – December 2026"
 
 contacto:
   # PENDIENTE: confirmar con la investigadora principal qué correo se publica.
@@ -14,7 +21,9 @@ contacto:
 # PENDIENTE: textos y logos obligatorios de financiación.
 # Cuando los tengamos, se rellenan aquí y aparecen solos en el pie de página.
 financiacion:
-  texto: ""
+  texto:
+    es: ""
+    en: ""
   logos: []
   #  - imagen: /assets/img/logos/junta-andalucia.png
   #    nombre: "Junta de Andalucía"

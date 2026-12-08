@@ -1,0 +1,21 @@
+---
+lang: es
+ref: equipo
+permalink: /equipo/
+title: Equipo
+etiqueta: Quiénes somos
+entradilla: Liderazgo académico y talento emergente trabajando juntos sobre la vulnerabilidad sísmica de la vivienda social andaluza.
+---
+{% assign equipo = site.personas | where: "group", "equipo" | sort: "order" %}
+
+<h2>Equipo de investigación</h2>
+
+<div class="personas">
+{% for per in equipo %}{% if per.team == "lead" %}{% include persona.html persona=per lang=page.lang %}{% endif %}{% endfor %}
+</div>
+
+<h2>Equipo de apoyo</h2>
+
+<div class="personas">
+{% for per in equipo %}{% if per.team != "lead" %}{% include persona.html persona=per lang=page.lang %}{% endif %}{% endfor %}
+</div>

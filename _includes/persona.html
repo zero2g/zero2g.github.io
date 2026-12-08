@@ -1,6 +1,11 @@
-{% assign per = include.persona %}
+{%- assign per = include.persona -%}
+{%- if include.lang == "en" -%}
+  {%- assign rol = per.role_en -%}{%- assign afil = per.affiliation_en -%}{%- assign bio = per.bio_en -%}
+{%- else -%}
+  {%- assign rol = per.role -%}{%- assign afil = per.affiliation -%}{%- assign bio = per.bio -%}
+{%- endif -%}
 <article class="persona">
-  {% if per.photo != "" and per.photo %}
+  {% if per.photo and per.photo != "" %}
     <img class="foto" src="{{ per.photo | relative_url }}" alt="{{ per.name }}" loading="lazy">
   {% else %}
     {% assign partes = per.name | split: " " %}
@@ -8,7 +13,7 @@
   {% endif %}
   <div>
     <h3>{{ per.name }}</h3>
-    <p class="cargo">{{ per.role }}{% if per.affiliation and per.affiliation != "" %} · {{ per.affiliation }}{% endif %}</p>
-    <div class="bio">{{ per.content | markdownify }}</div>
+    <p class="cargo">{{ rol }}{% if afil and afil != "" %} · {{ afil }}{% endif %}</p>
+    <div class="bio">{{ bio | markdownify }}</div>
   </div>
 </article>

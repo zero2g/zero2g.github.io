@@ -1,13 +1,21 @@
+{%- assign L = page.lang | default: "es" -%}
+{%- assign T = site.data.textos[L] -%}
+{%- if L == "es" -%}{%- assign otro = "en" -%}{%- else -%}{%- assign otro = "es" -%}{%- endif -%}
+{%- assign traduccion = site.pages | where: "ref", page.ref | where: "lang", otro | first -%}
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'en' }}">
+<html lang="{{ L }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo %}
+  {%- if traduccion %}
+  <link rel="alternate" hreflang="{{ L }}" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="{{ otro }}" href="{{ traduccion.url | absolute_url }}">
+  {%- endif %}
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 </head>
 <body>
-  <a class="saltar" href="#contenido">Skip to content</a>
+  <a class="saltar" href="#contenido">{{ T.saltar }}</a>
   {% include cabecera.html %}
   <main id="contenido">
     {{ content }}

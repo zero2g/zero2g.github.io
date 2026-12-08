@@ -1,20 +1,21 @@
-{% assign p = site.data.proyecto %}
+{%- assign p = site.data.proyecto -%}
 <footer class="pie">
   <div class="envoltura pie-in">
     <div>
       <strong>{{ p.nombre }} · {{ p.codigo }}</strong><br>
-      {{ p.titulo_largo }}<br>
-      {{ p.institucion }} · {{ p.periodo }}
+      {{ p.titulo_largo[L] }}<br>
+      {{ p.institucion[L] }} · {{ p.periodo[L] }}
     </div>
     <div>
-      {% if p.contacto.email %}<a href="mailto:{{ p.contacto.email }}">{{ p.contacto.email }}</a><br>{% endif %}
-      {% if p.contacto.direccion %}{{ p.contacto.direccion }}<br>{% endif %}
-      <a href="{{ '/contact/' | relative_url }}">Contact</a>
+      {% if p.contacto.email != "" %}<a href="mailto:{{ p.contacto.email }}">{{ p.contacto.email }}</a><br>{% endif %}
+      {% if p.contacto.direccion != "" %}{{ p.contacto.direccion }}<br>{% endif %}
+      <a href="{{ T.contacto_url | relative_url }}">{{ T.contacto }}</a>
     </div>
   </div>
-  {% if p.financiacion.texto != "" or p.financiacion.logos.size > 0 %}
+  {%- assign ftexto = p.financiacion.texto[L] -%}
+  {% if ftexto != "" or p.financiacion.logos.size > 0 %}
   <div class="envoltura financiacion">
-    {% if p.financiacion.texto != "" %}<p>{{ p.financiacion.texto }}</p>{% endif %}
+    {% if ftexto != "" %}<p>{{ ftexto }}</p>{% endif %}
     {% for l in p.financiacion.logos %}<img src="{{ l.imagen | relative_url }}" alt="{{ l.nombre }}">{% endfor %}
   </div>
   {% endif %}
