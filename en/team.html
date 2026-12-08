@@ -1,19 +1,21 @@
 ---
+lang: en
+ref: equipo
+permalink: /en/team/
 title: Team
 etiqueta: About us
 entradilla: Academic leadership and emerging talent working together on the seismic vulnerability of Andalusian social housing.
-permalink: /team/
 ---
 {% assign equipo = site.personas | where: "group", "equipo" | sort: "order" %}
 
 <h2>Research team</h2>
 
 <div class="personas">
-{% for per in equipo %}{% if per.team == "lead" %}{% include persona.html persona=per %}{% endif %}{% endfor %}
+{% for per in equipo %}{% if per.team == "lead" %}{% include persona.html persona=per lang=page.lang %}{% endif %}{% endfor %}
 </div>
 
 <h2>Support team</h2>
 
 <div class="personas">
-{% for per in equipo %}{% if per.team != "lead" %}{% include persona.html persona=per %}{% endif %}{% endfor %}
+{% for per in equipo %}{% if per.team != "lead" %}{% include persona.html persona=per lang=page.lang %}{% endif %}{% endfor %}
 </div>

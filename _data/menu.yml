@@ -1,20 +1,40 @@
-# Menú principal. El orden de esta lista es el orden del menú.
+# Menú principal, en cada idioma. El orden de la lista es el orden del menú.
 # "sub" crea un desplegable.
 
-- titulo: Project
-  url: /project/
-- titulo: Publications
-  url: /publications/
-  sub:
-    - { titulo: Research Papers, url: /publications/ }
-    - { titulo: TFG / TFM, url: /publications/tfg-tfm/ }
-    - { titulo: Others, url: /publications/others/ }
-- titulo: Results
-  url: /results/
-- titulo: About us
-  url: /about-us/
-  sub:
-    - { titulo: Team, url: /team/ }
-    - { titulo: Collaborators, url: /collaborators/ }
-- titulo: Contact
-  url: /contact/
+es:
+  - titulo: Proyecto
+    url: /proyecto/
+  - titulo: Publicaciones
+    url: /publicaciones/
+    sub:
+      - { titulo: Artículos, url: /publicaciones/ }
+      - { titulo: TFG / TFM, url: /publicaciones/tfg-tfm/ }
+      - { titulo: Otros, url: /publicaciones/otros/ }
+  - titulo: Resultados
+    url: /resultados/
+  - titulo: Quiénes somos
+    url: /sobre-nosotros/
+    sub:
+      - { titulo: Equipo, url: /equipo/ }
+      - { titulo: Colaboradores, url: /colaboradores/ }
+  - titulo: Contacto
+    url: /contacto/
+
+en:
+  - titulo: Project
+    url: /en/project/
+  - titulo: Publications
+    url: /en/publications/
+    sub:
+      - { titulo: Research Papers, url: /en/publications/ }
+      - { titulo: TFG / TFM, url: /en/publications/tfg-tfm/ }
+      - { titulo: Others, url: /en/publications/others/ }
+  - titulo: Results
+    url: /en/results/
+  - titulo: About us
+    url: /en/about-us/
+    sub:
+      - { titulo: Team, url: /en/team/ }
+      - { titulo: Collaborators, url: /en/collaborators/ }
+  - titulo: Contact
+    url: /en/contact/

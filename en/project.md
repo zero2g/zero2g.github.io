@@ -1,8 +1,10 @@
 ---
+lang: en
+ref: proyecto
+permalink: /en/project/
 title: Project
 etiqueta: EMC21_00255
 entradilla: Seismic vulnerability assessment and integrated rehabilitation of Andalusian social housing (1950–1975).
-permalink: /project/
 ---
 
 ## Background and context
@@ -95,4 +97,4 @@ Leading up to the project's conclusion in late 2026, final efforts will focus on
 
 The success of the EMERGIA project is driven by a multidisciplinary network of dedicated researchers, international experts, and emerging academic talent. We combine academic leadership with specialized technical knowledge to address the seismic vulnerability of social housing and promote sustainable urban regeneration.
 
-<p><a class="boton" href="{{ '/team/' | relative_url }}">Meet the team</a></p>
+<p><a class="boton" href="{{ '/en/team/' | relative_url }}">Meet the team</a></p>

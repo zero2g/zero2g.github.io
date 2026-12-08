@@ -1,0 +1,13 @@
+---
+lang: es
+ref: colaboradores
+permalink: /colaboradores/
+title: Colaboradores
+etiqueta: Quiénes somos
+entradilla: Expertos nacionales e internacionales que aportan su conocimiento al proyecto EMERGIA.
+---
+{% assign colaboradores = site.personas | where: "group", "colaborador" | sort: "order" %}
+
+<div class="personas">
+{% for per in colaboradores %}{% include persona.html persona=per lang=page.lang %}{% endfor %}
+</div>

@@ -1,0 +1,26 @@
+# Textos fijos de las plantillas (botones, avisos, etiquetas) en cada idioma.
+
+es:
+  saltar: "Saltar al contenido"
+  menu: "Menú"
+  menu_aria: "Principal"
+  proximamente: "Próximamente."
+  contacto: "Contacto"
+  inicio_url: "/"
+  contacto_url: "/contacto/"
+  proyecto: "proyecto"
+  idioma_otro: "EN"
+  idioma_otro_nombre: "English"
+  idioma_otro_titulo: "Read in English"
+en:
+  saltar: "Skip to content"
+  menu: "Menu"
+  menu_aria: "Main"
+  proximamente: "Coming soon."
+  contacto: "Contact"
+  inicio_url: "/en/"
+  contacto_url: "/en/contact/"
+  proyecto: "project"
+  idioma_otro: "ES"
+  idioma_otro_nombre: "Español"
+  idioma_otro_titulo: "Leer en español"

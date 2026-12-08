@@ -47,6 +47,15 @@ h3 { font-size: 1.2rem; margin: 1.6em 0 .4em; }
   li a { display: block; padding: .4em 1em; text-transform: none; letter-spacing: 0; }
 }
 .menu li:hover > ul, .menu li:focus-within > ul { display: block; }
+.idioma { order: 3; margin-left: 1.4em; text-decoration: none; color: $color-texto; font-size: .8rem; letter-spacing: .06em;
+  border: 1px solid $color-linea; border-radius: 999px; padding: .3em .9em; white-space: nowrap;
+  &:hover { border-color: $color-acento; }
+  .idioma-actual { color: $color-texto-suave; }
+  strong { color: $color-acento; font-weight: 600; }
+}
+.marca { margin-right: auto; }
+.menu { order: 2; }
+.menu-boton { order: 4; margin-left: .8em; }
 
 @media (max-width: 800px) {
   .menu-boton { display: block; }

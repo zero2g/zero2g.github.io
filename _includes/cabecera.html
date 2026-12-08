@@ -1,13 +1,18 @@
+{%- comment -%} Variables L, T, otro y traduccion vienen del layout default {%- endcomment -%}
+{%- if traduccion -%}{%- assign url_otro = traduccion.url -%}{%- else -%}{%- assign url_otro = site.data.textos[otro].inicio_url -%}{%- endif -%}
 <header class="barra">
   <div class="envoltura barra-in">
-    <a class="marca" href="{{ '/' | relative_url }}">
+    <a class="marca" href="{{ T.inicio_url | relative_url }}">
       <strong>{{ site.data.proyecto.nombre }}</strong>
       <span>{{ site.data.proyecto.codigo }}</span>
     </a>
-    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav class="menu" id="menu" aria-label="Main">
+    <a class="idioma" href="{{ url_otro | relative_url }}" hreflang="{{ otro }}" lang="{{ otro }}" title="{{ T.idioma_otro_titulo }}">
+      <span class="idioma-actual" aria-hidden="true">{{ L | upcase }}</span> / <strong>{{ T.idioma_otro }}</strong>
+    </a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">{{ T.menu }}</button>
+    <nav class="menu" id="menu" aria-label="{{ T.menu_aria }}">
       <ul>
-        {% for item in site.data.menu %}
+        {% for item in site.data.menu[L] %}
           {% assign activo = false %}
           {% if page.url == item.url %}{% assign activo = true %}{% endif %}
           {% for s in item.sub %}{% if page.url == s.url %}{% assign activo = true %}{% endif %}{% endfor %}
