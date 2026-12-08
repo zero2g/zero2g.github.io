@@ -1,0 +1,121 @@
+---
+# Estas dos líneas son necesarias para que Jekyll convierta este archivo en CSS.
+---
+@import "variables";
+
+// ---------- Base
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: $texto-base; }
+body {
+  margin: 0; font-family: $fuente-texto; line-height: 1.6;
+  color: $color-texto; background: $color-fondo;
+}
+img { max-width: 100%; height: auto; }
+a { color: $color-acento; }
+h1, h2, h3 { font-family: $fuente-titulos; font-weight: 500; line-height: 1.2; }
+h2 { font-size: 1.6rem; margin: 2.4em 0 .6em; }
+h3 { font-size: 1.2rem; margin: 1.6em 0 .4em; }
+.envoltura { max-width: $ancho-max; margin: 0 auto; padding: 0 $espacio; }
+.texto > p, .texto > ul, .texto > h2, .texto > h3 { max-width: $ancho-texto; }
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 8px; top: 8px; background: #fff; padding: 8px; z-index: 10; }
+
+.etiqueta { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: $color-acento; margin: 0 0 .6em; }
+.entradilla { font-size: 1.15rem; color: $color-texto-suave; max-width: $ancho-texto; }
+.boton {
+  display: inline-block; background: $color-acento; color: #fff; text-decoration: none;
+  padding: .6em 1.3em; border-radius: $radio; font-size: .9rem; letter-spacing: .03em;
+  &:hover { filter: brightness(1.1); }
+}
+.aviso { color: $color-texto-suave; font-style: italic; }
+
+// ---------- Cabecera y menú
+.barra { border-bottom: 1px solid $color-linea; background: $color-fondo; position: sticky; top: 0; z-index: 5; }
+.barra-in { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+.marca { text-decoration: none; color: $color-texto; display: flex; gap: .6em; align-items: baseline;
+  strong { font-family: $fuente-titulos; font-size: 1.3rem; font-weight: 600; }
+  span { font-size: .75rem; color: $color-texto-suave; letter-spacing: .08em; }
+}
+.menu-boton { display: none; background: none; border: 1px solid $color-linea; border-radius: $radio; padding: .4em .9em; font: inherit; }
+.menu > ul { list-style: none; display: flex; gap: 1.6em; margin: 0; padding: 0; }
+.menu a { color: $color-texto; text-decoration: none; font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; }
+.menu a:hover, .menu a[aria-current] { color: $color-acento; }
+.menu li { position: relative; }
+.menu li ul {
+  display: none; position: absolute; top: 100%; left: -1em; list-style: none; margin: 0; padding: .6em 0;
+  background: $color-fondo; border: 1px solid $color-linea; border-radius: $radio; min-width: 200px;
+  li a { display: block; padding: .4em 1em; text-transform: none; letter-spacing: 0; }
+}
+.menu li:hover > ul, .menu li:focus-within > ul { display: block; }
+
+@media (max-width: 800px) {
+  .menu-boton { display: block; }
+  .menu { display: none; position: absolute; top: 64px; left: 0; right: 0; background: $color-fondo; border-bottom: 1px solid $color-linea; }
+  .menu.abierto { display: block; }
+  .menu > ul { flex-direction: column; gap: 0; padding: .5em $espacio 1em; }
+  .menu li ul { display: block; position: static; border: 0; padding: 0 0 0 1em; }
+  .menu a { display: block; padding: .5em 0; }
+}
+
+// ---------- Portada y cabeceras de página
+.hero { background: $color-fondo-alt; padding: 5em 0 4em;
+  h1 { font-size: clamp(2rem, 4vw, 3.2rem); max-width: 22ch; margin: 0 0 .4em; }
+}
+.cabecera-pagina { background: $color-fondo-alt; padding: 3.5em 0 2.5em; margin-bottom: 1em;
+  h1 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin: 0 0 .3em; }
+}
+.bloque-enlaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: $espacio; margin: 3em auto 4em;
+  a { display: block; padding: 1.4em; border: 1px solid $color-linea; border-radius: $radio; text-decoration: none; color: $color-texto;
+    &:hover { border-color: $color-acento; }
+    strong { display: block; font-family: $fuente-titulos; font-size: 1.2rem; font-weight: 500; margin-bottom: .3em; }
+    span { color: $color-texto-suave; font-size: .9rem; }
+  }
+}
+
+// ---------- Proyecto
+.fases { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: $espacio; margin: 1.5em 0; }
+.fase { background: $color-fondo-alt; border-radius: $radio; padding: 1.4em;
+  h3 { margin-top: .2em; }
+  p { font-size: .95rem; }
+}
+.fase-num { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: $color-acento; }
+figure.ancha { margin: 2em 0; }
+.llamada { background: $color-fondo-alt; border-left: 4px solid $color-acento; padding: 1.4em 1.8em; margin: 3em 0; max-width: $ancho-texto;
+  h3 { margin-top: 0; }
+}
+
+// ---------- Personas
+.personas { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: $espacio * 1.5; margin: 1.5em 0 3em; }
+.persona { display: grid; grid-template-columns: 96px 1fr; gap: 1.2em; align-items: start;
+  h3 { margin: 0 0 .1em; }
+  .cargo { margin: 0 0 .6em; color: $color-acento; font-size: .85rem; }
+  .bio p { font-size: .9rem; color: $color-texto-suave; margin: 0; }
+}
+.foto { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.foto-vacia { background: $color-fondo-alt; display: flex; align-items: center; justify-content: center;
+  font-family: $fuente-titulos; font-size: 1.6rem; color: $color-texto-suave; }
+
+// ---------- Publicaciones
+.publicaciones { display: flex; flex-direction: column; gap: 2em; margin: 1.5em 0 4em; }
+.publicacion { display: grid; grid-template-columns: 120px 1fr; gap: 1.5em; padding-bottom: 2em; border-bottom: 1px solid $color-linea;
+  h3 { margin: 0 0 .3em; a { color: $color-texto; text-decoration: none; &:hover { color: $color-acento; } } }
+  .autores { margin: 0 0 .6em; font-size: .9rem; color: $color-texto-suave; }
+  .resumen p { margin: 0; font-size: .95rem; }
+  .doi { margin: .6em 0 0; font-size: .85rem; }
+}
+.publicacion .portada { width: 120px; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid $color-linea; border-radius: 3px; }
+.portada-vacia { background: $color-fondo-alt; }
+@media (max-width: 600px) {
+  .publicacion { grid-template-columns: 1fr; }
+  .persona { grid-template-columns: 72px 1fr; }
+  .foto { width: 72px; height: 72px; }
+}
+
+// ---------- Pie
+.pie { margin-top: 4em; background: $color-texto; color: #d9d6cf; font-size: .85rem; padding: 2.5em 0;
+  a { color: #fff; }
+}
+.pie-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2em; }
+.financiacion { margin-top: 2em; display: flex; flex-wrap: wrap; gap: 1.5em; align-items: center;
+  img { height: 48px; width: auto; background: #fff; padding: 6px; border-radius: 4px; }
+}

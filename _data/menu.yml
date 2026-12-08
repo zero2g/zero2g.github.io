@@ -1,0 +1,20 @@
+# Menú principal. El orden de esta lista es el orden del menú.
+# "sub" crea un desplegable.
+
+- titulo: Project
+  url: /project/
+- titulo: Publications
+  url: /publications/
+  sub:
+    - { titulo: Research Papers, url: /publications/ }
+    - { titulo: TFG / TFM, url: /publications/tfg-tfm/ }
+    - { titulo: Others, url: /publications/others/ }
+- titulo: Results
+  url: /results/
+- titulo: About us
+  url: /about-us/
+  sub:
+    - { titulo: Team, url: /team/ }
+    - { titulo: Collaborators, url: /collaborators/ }
+- titulo: Contact
+  url: /contact/

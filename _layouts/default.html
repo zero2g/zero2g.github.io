@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Skip to content</a>
+  {% include cabecera.html %}
+  <main id="contenido">
+    {{ content }}
+  </main>
+  {% include pie.html %}
+  <script>
+    // Menú desplegable en móvil
+    document.querySelector('.menu-boton').addEventListener('click', function () {
+      var abierto = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!abierto));
+      document.querySelector('.menu').classList.toggle('abierto', !abierto);
+    });
+  </script>
+</body>
+</html>

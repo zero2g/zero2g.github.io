@@ -1,0 +1,37 @@
+# ------------------------------------------------------------------
+# Configuración general de la web del proyecto EMERGIA (EMC21_00255)
+# Después de cambiar este archivo, la web se vuelve a publicar sola.
+# ------------------------------------------------------------------
+title: "EMERGIA · EMC21_00255"
+description: >-
+  Scientific research for the assessment and mitigation of seismic risk in the
+  social housing stock of Andalusia (1950–1975).
+lang: en
+url: "https://zero2g.github.io"
+baseurl: ""
+
+# Colecciones: cada persona y cada publicación es un archivo .md pequeño
+collections:
+  personas:
+    output: false
+  publicaciones:
+    output: false
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+markdown: kramdown
+sass:
+  style: compressed
+
+exclude:
+  - README.md
+  - COMO-EDITAR.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

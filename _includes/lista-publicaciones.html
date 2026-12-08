@@ -1,0 +1,8 @@
+{% assign lista = site.publicaciones | where: "type", include.tipo | sort: "order" %}
+{% if lista.size > 0 %}
+<div class="publicaciones">
+  {% for pub in lista %}{% include publicacion.html pub=pub %}{% endfor %}
+</div>
+{% else %}
+<p class="aviso">Coming soon.</p>
+{% endif %}
