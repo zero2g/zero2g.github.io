@@ -1,0 +1,24 @@
+// ==================================================================
+// VARIABLES DE DISEÑO
+// Casi todos los cambios estéticos se hacen aquí: colores, tipografías,
+// tamaños y espaciados. Cambia un valor, guarda y la web entera se adapta.
+// ==================================================================
+
+// Colores
+$color-texto:        #1d1f22;
+$color-texto-suave:  #5b6168;
+$color-fondo:        #ffffff;
+$color-fondo-alt:    #f4f2ee;
+$color-acento:       #a3262a;   // rojo provisional (sismo / US)
+$color-linea:        #e2dfd8;
+
+// Tipografías (fuentes del sistema: no se cargan de Google, sin problemas de RGPD)
+$fuente-texto:   -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$fuente-titulos: Georgia, "Times New Roman", serif;
+
+// Tamaños
+$texto-base:     17px;
+$ancho-max:      1120px;
+$ancho-texto:    72ch;
+$radio:          6px;
+$espacio:        24px;

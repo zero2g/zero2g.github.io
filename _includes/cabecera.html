@@ -1,0 +1,26 @@
+<header class="barra">
+  <div class="envoltura barra-in">
+    <a class="marca" href="{{ '/' | relative_url }}">
+      <strong>{{ site.data.proyecto.nombre }}</strong>
+      <span>{{ site.data.proyecto.codigo }}</span>
+    </a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <ul>
+        {% for item in site.data.menu %}
+          {% assign activo = false %}
+          {% if page.url == item.url %}{% assign activo = true %}{% endif %}
+          {% for s in item.sub %}{% if page.url == s.url %}{% assign activo = true %}{% endif %}{% endfor %}
+          <li{% if item.sub %} class="con-sub"{% endif %}>
+            <a href="{{ item.url | relative_url }}"{% if activo %} aria-current="page"{% endif %}>{{ item.titulo }}</a>
+            {% if item.sub %}
+            <ul>
+              {% for s in item.sub %}<li><a href="{{ s.url | relative_url }}">{{ s.titulo }}</a></li>{% endfor %}
+            </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

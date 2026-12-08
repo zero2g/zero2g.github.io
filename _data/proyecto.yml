@@ -1,0 +1,20 @@
+# Datos generales del proyecto: aparecen en la cabecera, el pie y la página de contacto.
+
+nombre: "EMERGIA"
+codigo: "EMC21_00255"
+titulo_largo: "Seismic vulnerability of social housing neighborhoods in Andalusia (1950–1975)"
+institucion: "Universidad de Sevilla"
+periodo: "January 2023 – December 2026"
+
+contacto:
+  # PENDIENTE: confirmar con la investigadora principal qué correo se publica.
+  email: "bzapico@us.es"
+  direccion: ""   # PENDIENTE (p. ej. ETSA, Av. Reina Mercedes 2, 41012 Sevilla)
+
+# PENDIENTE: textos y logos obligatorios de financiación.
+# Cuando los tengamos, se rellenan aquí y aparecen solos en el pie de página.
+financiacion:
+  texto: ""
+  logos: []
+  #  - imagen: /assets/img/logos/junta-andalucia.png
+  #    nombre: "Junta de Andalucía"

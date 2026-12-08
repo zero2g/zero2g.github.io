@@ -1,0 +1,14 @@
+{% assign per = include.persona %}
+<article class="persona">
+  {% if per.photo != "" and per.photo %}
+    <img class="foto" src="{{ per.photo | relative_url }}" alt="{{ per.name }}" loading="lazy">
+  {% else %}
+    {% assign partes = per.name | split: " " %}
+    <div class="foto foto-vacia" aria-hidden="true">{{ partes[0] | slice: 0 }}{{ partes[1] | slice: 0 }}</div>
+  {% endif %}
+  <div>
+    <h3>{{ per.name }}</h3>
+    <p class="cargo">{{ per.role }}{% if per.affiliation and per.affiliation != "" %} · {{ per.affiliation }}{% endif %}</p>
+    <div class="bio">{{ per.content | markdownify }}</div>
+  </div>
+</article>
