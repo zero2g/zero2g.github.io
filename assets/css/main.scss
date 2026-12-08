@@ -33,7 +33,7 @@ h3 { font-size: 1.2rem; margin: 1.6em 0 .4em; }
 .barra { border-bottom: 1px solid $color-linea; background: $color-fondo; position: sticky; top: 0; z-index: 5; }
 .barra-in { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
 .marca { text-decoration: none; color: $color-texto; display: flex; gap: .6em; align-items: baseline;
-  strong { font-family: $fuente-titulos; font-size: 1.3rem; font-weight: 600; }
+  strong { font-family: "Times New Roman", Times, serif; font-size: 1.6rem; font-weight: 400; letter-spacing: -.01em; }
   span { font-size: .75rem; color: $color-texto-suave; letter-spacing: .08em; }
 }
 .menu-boton { display: none; background: none; border: 1px solid $color-linea; border-radius: $radio; padding: .4em .9em; font: inherit; }
@@ -174,3 +174,51 @@ html.con-salvapantallas, html.con-salvapantallas body { overflow: hidden; }
   .salvapantallas-grano { animation: none; }
   .salvapantallas, .salvapantallas-texto { transition: none; }
 }
+
+// ---------- Mosaico del equipo (tarjetas que giran)
+.mosaico {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px; margin: 1.5em 0 3em;
+}
+.tarjeta { aspect-ratio: 4 / 5; perspective: 1200px; cursor: pointer; outline: none; }
+.tarjeta-giro {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1);
+}
+@media (hover: hover) { .tarjeta:hover .tarjeta-giro { transform: rotateY(180deg); } }
+.tarjeta.girada .tarjeta-giro { transform: rotateY(180deg); }
+.tarjeta:focus-visible { outline: 3px solid $color-texto; outline-offset: 2px; }
+.tarjeta-frente, .tarjeta-dorso {
+  position: absolute; inset: 0; overflow: hidden;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+// Frente: foto en escala de grises con velo naranja para homogeneizar
+.tarjeta-frente {
+  background: #fbe3d2;   // fondo claro: con el velo queda naranja cuando no hay foto
+  img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1) brightness(1.15); }
+}
+.tarjeta-velo { position: absolute; inset: 0; background: $salva-naranja; mix-blend-mode: multiply; opacity: .85; }   // intensidad del velo naranja
+.tarjeta-iniciales {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: "Times New Roman", Times, serif; font-size: 4rem; color: rgba(#fff, .9);
+}
+.tarjeta-nombre {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5em 1em .9em;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .35)); color: #fff;
+  h3 { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 1.25rem; font-weight: 400; }
+  p { margin: .15em 0 0; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+}
+// Dorso: descripción
+.tarjeta-dorso {
+  transform: rotateY(180deg); background: $salva-naranja; color: #fff;
+  padding: 1.1em 1.1em 1em; display: flex; flex-direction: column;
+  h3 { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 1.15rem; font-weight: 400; }
+  .tarjeta-rol { margin: .2em 0 .7em; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+}
+.tarjeta-bio {
+  overflow-y: auto; flex: 1; padding-right: .3em;
+  p { margin: 0; font-size: .78rem; line-height: 1.5; }
+  scrollbar-width: thin; scrollbar-color: rgba(#fff, .5) transparent;
+}
+.pie-grupo { font-family: "Times New Roman", Times, serif; font-size: 1.3rem; font-weight: 400; }
+@media (prefers-reduced-motion: reduce) { .tarjeta-giro { transition: none; } }

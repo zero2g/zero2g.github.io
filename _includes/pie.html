@@ -2,7 +2,8 @@
 <footer class="pie">
   <div class="envoltura pie-in">
     <div>
-      <strong>{{ p.nombre }} · {{ p.codigo }}</strong><br>
+      <strong class="pie-grupo">{{ p.grupo }}</strong><br>
+      {{ T.proyecto_actual }}: {{ p.nombre }} · {{ p.codigo }}<br>
       {{ p.titulo_largo[L] }}<br>
       {{ p.institucion[L] }} · {{ p.periodo[L] }}
     </div>
