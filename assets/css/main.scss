@@ -128,3 +128,50 @@ figure.ancha { margin: 2em 0; }
 .financiacion { margin-top: 2em; display: flex; flex-wrap: wrap; gap: 1.5em; align-items: center;
   img { height: 48px; width: auto; background: #fff; padding: 6px; border-radius: 4px; }
 }
+
+// ---------- Salvapantallas de entrada (risografía)
+html.con-salvapantallas, html.con-salvapantallas body { overflow: hidden; }
+.salvapantallas {
+  position: fixed; inset: 0; z-index: 100; width: 100%; height: 100%;
+  border: 0; padding: 0; margin: 0; cursor: pointer; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(172deg, $salva-blanco 0%, #fde9d8 22%, $salva-medio 55%, $salva-naranja 100%);
+  transition: opacity .7s ease, visibility .7s;
+  &.saliendo { opacity: 0; visibility: hidden; }
+  &:focus { outline: none; }
+  &:focus-visible .salvapantallas-texto { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+}
+// Grano de tinta: ruido generado con un filtro SVG
+.salvapantallas-grano {
+  position: absolute; inset: -50%; pointer-events: none; opacity: .85; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .2  0 0 0 0 .05  0 0 0 -2.2 1.35'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  animation: grano 1.2s steps(4) infinite;
+}
+// Trama de puntos, más visible en la zona naranja
+.salvapantallas-tramado {
+  position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
+  background-image: radial-gradient(circle, $salva-sombra 0.9px, transparent 1.3px);
+  background-size: 5px 5px;
+  -webkit-mask-image: linear-gradient(172deg, transparent 15%, #000 85%);
+          mask-image: linear-gradient(172deg, transparent 15%, #000 85%);
+}
+.salvapantallas-texto {
+  position: relative;
+  font-family: "Times New Roman", Times, serif; font-weight: 400;
+  font-size: clamp(4.5rem, 15vw, 12rem); line-height: 1; letter-spacing: -.01em;
+  color: $salva-blanco;
+  text-shadow: .04em .03em 0 rgba($salva-sombra, .75);   // desajuste de registro
+  transition: text-shadow .4s ease, transform .4s ease;
+}
+.salvapantallas:hover .salvapantallas-texto { text-shadow: .07em .05em 0 rgba($salva-sombra, .8); transform: scale(1.02); }
+@keyframes grano {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-3%, 2%); }
+  50%  { transform: translate(2%, -3%); }
+  75%  { transform: translate(-2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .salvapantallas-grano { animation: none; }
+  .salvapantallas, .salvapantallas-texto { transition: none; }
+}

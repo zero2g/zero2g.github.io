@@ -1,0 +1,29 @@
+{%- comment -%}
+  Salvapantallas de entrada (solo en la portada, ES y EN).
+  Degradado de blanco a naranja con grano de risografía y "zero2g" en el centro.
+  Al hacer clic (o pulsar Intro) desaparece y se ve la web.
+  Se muestra una vez por visita: si el visitante vuelve a la portada en la misma
+  sesión del navegador, no se repite.
+{%- endcomment -%}
+<button type="button" class="salvapantallas" id="salvapantallas"
+        aria-label="{% if page.lang == 'en' %}Enter the website{% else %}Entrar en la web{% endif %}">
+  <span class="salvapantallas-grano" aria-hidden="true"></span>
+  <span class="salvapantallas-tramado" aria-hidden="true"></span>
+  <span class="salvapantallas-texto">zero2g</span>
+</button>
+<script>
+  (function () {
+    var s = document.getElementById('salvapantallas');
+    var visto = false;
+    try { visto = sessionStorage.getItem('zero2g-salvapantallas') === '1'; } catch (e) {}
+    if (visto) { s.remove(); return; }
+    document.documentElement.classList.add('con-salvapantallas');
+    s.focus();
+    s.addEventListener('click', function () {
+      try { sessionStorage.setItem('zero2g-salvapantallas', '1'); } catch (e) {}
+      s.classList.add('saliendo');
+      document.documentElement.classList.remove('con-salvapantallas');
+      setTimeout(function () { s.remove(); }, 700);
+    });
+  })();
+</script>

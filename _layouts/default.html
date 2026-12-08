@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 </head>
 <body>
+  {% if page.ref == "inicio" %}{% include salvapantallas.html %}{% endif %}
   <a class="saltar" href="#contenido">{{ T.saltar }}</a>
   {% include cabecera.html %}
   <main id="contenido">
