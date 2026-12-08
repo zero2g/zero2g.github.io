@@ -4,9 +4,9 @@
 {%- endcomment -%}
 {%- assign per = include.persona -%}
 {%- if include.lang == "en" -%}
-  {%- assign rol = per.role_en -%}{%- assign bio = per.bio_en -%}
+  {%- assign rol = per.role_en -%}{%- assign afil = per.affiliation_en -%}{%- assign bio = per.bio_en -%}
 {%- else -%}
-  {%- assign rol = per.role -%}{%- assign bio = per.bio -%}
+  {%- assign rol = per.role -%}{%- assign afil = per.affiliation -%}{%- assign bio = per.bio -%}
 {%- endif -%}
 <article class="tarjeta" tabindex="0" aria-label="{{ per.name }}, {{ rol }}">
   <div class="tarjeta-giro">
@@ -21,11 +21,12 @@
       <div class="tarjeta-nombre">
         <h3>{{ per.name }}</h3>
         <p>{{ rol }}</p>
+        {% if afil and afil != "" %}<p class="tarjeta-afil">{{ afil }}</p>{% endif %}
       </div>
     </div>
     <div class="tarjeta-dorso">
       <h3>{{ per.name }}</h3>
-      <p class="tarjeta-rol">{{ rol }}</p>
+      <p class="tarjeta-rol">{{ rol }}{% if afil and afil != "" %} · {{ afil }}{% endif %}</p>
       <div class="tarjeta-bio">{{ bio | markdownify }}</div>
     </div>
   </div>
