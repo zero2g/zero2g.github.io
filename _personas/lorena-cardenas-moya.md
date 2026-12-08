@@ -2,7 +2,7 @@
 name: "Lorena Cárdenas Moya"
 group: equipo   # equipo | colaborador
 team: support   # lead (equipo de investigación) | support (equipo de apoyo)
-role: "Investigadora en prácticas"
+role: "Alumna interna"
 role_en: "Research Intern"
 photo: "https://institucional.us.es/emc2100255/wp-content/uploads/2026/02/Cardenas-Moya-Lorena-1-e1771862149270.png"
 order: 60
