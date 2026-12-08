@@ -177,8 +177,9 @@ html.con-salvapantallas, html.con-salvapantallas body { overflow: hidden; }
 
 // ---------- Mosaico del equipo (tarjetas que giran)
 .mosaico {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 6px; margin: 1.5em 0 3em;
+  // Tamaño de las fotos: ancho entre 170 y 200 px; separación entre ellas: gap
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 200px));
+  gap: 22px; margin: 1.5em 0 3em;
 }
 .tarjeta { aspect-ratio: 4 / 5; perspective: 1200px; cursor: pointer; outline: none; }
 .tarjeta-giro {
@@ -200,24 +201,26 @@ html.con-salvapantallas, html.con-salvapantallas body { overflow: hidden; }
 .tarjeta-velo { position: absolute; inset: 0; background: $salva-naranja; mix-blend-mode: multiply; opacity: .85; }   // intensidad del velo naranja
 .tarjeta-iniciales {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font-family: "Times New Roman", Times, serif; font-size: 4rem; color: rgba(#fff, .9);
+  font-family: "Times New Roman", Times, serif; font-size: 3rem; color: rgba(#fff, .9);
 }
 .tarjeta-nombre {
-  position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5em 1em .9em;
+  position: absolute; left: 0; right: 0; bottom: 0;
   background: linear-gradient(transparent, rgba(0, 0, 0, .35)); color: #fff;
-  h3 { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 1.25rem; font-weight: 400; }
-  p { margin: .15em 0 0; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+  padding: 2.5em .8em .7em;
+  h3 { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 1.05rem; font-weight: 400; line-height: 1.15; }
+  p { margin: .2em 0 0; font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+  .tarjeta-afil { text-transform: none; letter-spacing: 0; font-size: .68rem; }
 }
 // Dorso: descripción
 .tarjeta-dorso {
   transform: rotateY(180deg); background: $salva-naranja; color: #fff;
-  padding: 1.1em 1.1em 1em; display: flex; flex-direction: column;
-  h3 { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 1.15rem; font-weight: 400; }
-  .tarjeta-rol { margin: .2em 0 .7em; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+  padding: .9em .9em .8em; display: flex; flex-direction: column;
+  h3 { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 1rem; font-weight: 400; line-height: 1.15; }
+  .tarjeta-rol { margin: .25em 0 .6em; font-size: .6rem; letter-spacing: .05em; text-transform: uppercase; opacity: .85; }
 }
 .tarjeta-bio {
   overflow-y: auto; flex: 1; padding-right: .3em;
-  p { margin: 0; font-size: .78rem; line-height: 1.5; }
+  p { margin: 0; font-size: .7rem; line-height: 1.45; }
   scrollbar-width: thin; scrollbar-color: rgba(#fff, .5) transparent;
 }
 .pie-grupo { font-family: "Times New Roman", Times, serif; font-size: 1.3rem; font-weight: 400; }
