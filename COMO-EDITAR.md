@@ -44,7 +44,7 @@ En `_personas/` hay un archivo por persona. Para una nueva:
 name: "Nombre Apellido"
 group: equipo        # equipo = página Team · colaborador = página Collaborators
 team: support        # solo para el equipo: lead (Research team) o support (Support team)
-role: "Investigadora en prácticas"
+role: "Alumna interna"
 role_en: "Research Intern"
 affiliation: ""      # solo colaboradores: universidad o institución (español)
 affiliation_en: ""   # ídem en inglés

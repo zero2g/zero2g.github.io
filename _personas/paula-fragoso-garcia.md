@@ -2,7 +2,7 @@
 name: "Paula Fragoso García"
 group: equipo   # equipo | colaborador
 team: support   # lead (equipo de investigación) | support (equipo de apoyo)
-role: "Investigadora en prácticas"
+role: "Alumna interna"
 role_en: "Research Intern"
 photo: ""
 order: 140

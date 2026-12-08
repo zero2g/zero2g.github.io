@@ -2,7 +2,7 @@
 name: "Celia Montesinos Gañan"
 group: equipo   # equipo | colaborador
 team: support   # lead (equipo de investigación) | support (equipo de apoyo)
-role: "Investigadora en prácticas"
+role: "Alumna interna"
 role_en: "Research Intern"
 photo: "https://institucional.us.es/emc2100255/wp-content/uploads/2026/06/Celia-Montesinos-Ganan-edited-300x300.jpg"
 order: 100

@@ -2,7 +2,7 @@
 name: "Daniel Bilbao Marcos"
 group: equipo   # equipo | colaborador
 team: support   # lead (equipo de investigación) | support (equipo de apoyo)
-role: "Investigador en prácticas"
+role: "Alumno interno"
 role_en: "Research Intern"
 photo: "https://institucional.us.es/emc2100255/wp-content/uploads/2026/02/Daniel-Bilbao-Marcos-Foto-e1771862166181.jpeg"
 order: 30

@@ -2,7 +2,7 @@
 name: "Paula Maya Fernández"
 group: equipo   # equipo | colaborador
 team: support   # lead (equipo de investigación) | support (equipo de apoyo)
-role: "Investigadora en prácticas"
+role: "Alumna interna"
 role_en: "Research Intern"
 photo: "https://institucional.us.es/emc2100255/wp-content/uploads/2026/03/Foto-Paula-Maya-Fernandez-web.jpeg"
 order: 70
