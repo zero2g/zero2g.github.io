@@ -242,7 +242,7 @@ html.con-salvapantallas, html.con-salvapantallas body { overflow: hidden; }
   .tarjeta-rol { margin: .25em 0 .6em; font-size: .6rem; letter-spacing: .05em; text-transform: uppercase; opacity: .85; }
 }
 .tarjeta-bio {
-  overflow-y: auto; flex: 1; padding-right: .3em;
+  overflow-y: auto; overflow-x: hidden; flex: 1; padding-right: .3em;
   p { margin: 0; font-size: .7rem; line-height: 1.45; }
   scrollbar-width: thin; scrollbar-color: rgba(#fff, .5) transparent;
 }
