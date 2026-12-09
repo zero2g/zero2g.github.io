@@ -38,10 +38,7 @@ h3 { font-size: 1.5rem; margin: 1.6em 0 .4em; }
 // ---------- Cabecera y menú
 .barra { border-bottom: 1px solid $color-linea; background: $color-fondo; position: sticky; top: 0; z-index: 5; }
 .barra-in { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
-.marca { text-decoration: none; color: $color-texto; display: flex; gap: .6em; align-items: baseline;
-  strong { font-family: $fuente-marca; font-size: 1.9rem; font-weight: 400; letter-spacing: 0; line-height: 1; }
-  span { font-size: .75rem; color: $color-texto-suave; letter-spacing: .08em; }
-}
+.marca { text-decoration: none; color: $color-texto; display: flex; align-items: center; }
 .menu-boton { display: none; background: none; border: 1px solid $color-linea; border-radius: $radio; padding: .4em .9em; font: inherit; }
 .menu > ul { list-style: none; display: flex; gap: 1.6em; margin: 0; padding: 0; }
 .menu a { color: $color-texto; text-decoration: none; font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; }
@@ -233,3 +230,22 @@ html.con-salvapantallas, html.con-salvapantallas body { overflow: hidden; }
 }
 .pie-grupo { font-family: $fuente-marca; font-size: 1.6rem; font-weight: 400; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .tarjeta-giro { transition: none; } }
+
+// ---------- Logotipo «zero2g» en dos tintas (naranja + azul) que se desplazan
+// Dos copias del nombre superpuestas en modo «multiplicar», como una impresión
+// en risografía con desajuste de registro. El desplazamiento sigue al ratón
+// (assets/js/logo.js) y se abre más al pasar el cursor por encima.
+.logo {
+  --dx: 1.5px; --dy: 1px; --k: 1;
+  position: relative; display: inline-block;
+  font-family: $fuente-marca; font-size: 1.9rem; font-weight: 400; line-height: 1; letter-spacing: 0;
+  i {
+    position: absolute; left: 0; top: 0; font-style: normal; mix-blend-mode: multiply; pointer-events: none;
+    transition: transform .35s cubic-bezier(.3, 1.4, .5, 1);
+  }
+}
+.logo-base { color: transparent; }
+.logo-a { color: $naranja; transform: translate(calc(var(--dx) * var(--k)), calc(var(--dy) * var(--k))); }
+.logo-b { color: $azul; opacity: .92; transform: translate(calc(var(--dx) * var(--k) * -1), calc(var(--dy) * var(--k) * -1)); }
+.marca:hover .logo, .marca:focus-visible .logo { --k: 2.2; }
+@media (prefers-reduced-motion: reduce) { .logo i { transition: none; } }

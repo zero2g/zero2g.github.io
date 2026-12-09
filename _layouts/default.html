@@ -22,6 +22,7 @@
     {{ content }}
   </main>
   {% include pie.html %}
+  <script src="{{ '/assets/js/logo.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script>
     // Menú desplegable en móvil
     document.querySelector('.menu-boton').addEventListener('click', function () {
