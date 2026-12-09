@@ -344,6 +344,8 @@ html.con-salvapantallas, html.con-salvapantallas body { overflow: hidden; }
   opacity: 0; transition: opacity .2s ease;
 }
 .con-nombres .mapa-punto-nombre { opacity: 1; }
+.mapa-punto.nombre-izq .mapa-punto-nombre { left: auto; right: 36px; }
+.con-nombres .mapa-punto.nombre-oculto .mapa-punto-nombre { opacity: 0; }
 // Grupos con número (estilo KKAA, en naranja translúcido)
 .mapa-grupo { background: none; border: 0; }
 .mapa-grupo span {

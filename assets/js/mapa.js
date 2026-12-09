@@ -62,7 +62,7 @@
       '<span class="bocadillo-desc">' + esc(c.descripcion) + '</span>' +
       '<span class="bocadillo-mas">' + esc(T.ver_capas) + ' →</span></span></button>';
   }
-  var opcionesBocadillo = { className: 'mapa-bocadillo', maxWidth: 360, minWidth: 300, autoPanPadding: [40, 40], offset: [0, -6] };
+  var opcionesBocadillo = { className: 'mapa-bocadillo', maxWidth: 360, minWidth: 300, autoPanPaddingTopLeft: [40, 70], autoPanPaddingBottomRight: [40, 30], offset: [0, -6] };
 
   // Puntos: icono de 44 px (zona de clic) con el punto visible dentro
   var marcadores = {};
@@ -111,6 +111,23 @@
     }
     // Nombres visibles solo con zoom suficiente
     mapa.getContainer().classList.toggle('con-nombres', mapa.getZoom() >= 8);
+    colocarNombres();
+  }
+
+  // Si el nombre de un punto chocaría con el punto o el nombre de su vecino de la derecha,
+  // se coloca a la izquierda; si tampoco cabe, se oculta (el bocadillo lo muestra igualmente).
+  function colocarNombres() {
+    var sueltos = completas.filter(function (c) { return capaPuntos.hasLayer(marcadores[c.id]); })
+      .map(function (c) { return { c: c, p: mapa.latLngToLayerPoint([c.lat, c.lon]) }; })
+      .sort(function (a, b) { return a.p.x - b.p.x; });
+    sueltos.forEach(function (a, i) {
+      var el = marcadores[a.c.id].getElement(); if (!el) return;
+      var choca = function (b) { return b !== a && Math.abs(b.p.y - a.p.y) < 22 && b.p.x - a.p.x > 0 && b.p.x - a.p.x < 30 + a.c.nombre.length * 7.5; };
+      var chocaIzq = function (b) { return b !== a && Math.abs(b.p.y - a.p.y) < 22 && a.p.x - b.p.x > 0 && a.p.x - b.p.x < 30 + a.c.nombre.length * 7.5; };
+      var derecha = sueltos.some(choca), izquierda = sueltos.some(chocaIzq);
+      el.classList.toggle('nombre-izq', derecha && !izquierda);
+      el.classList.toggle('nombre-oculto', derecha && izquierda);
+    });
   }
   mapa.on('zoomend', reagrupar);
   reagrupar();
@@ -166,7 +183,7 @@
   function ponerFondo(clave) {
     if (vFondo) { vMapa.removeLayer(vFondo); vFondo = null; }
     vFondo = FONDOS[clave]();
-    if (vFondo) vFondo.addTo(vMapa).bringToBack();
+    if (vFondo) vFondo.addTo(vMapa); // los mosaicos van siempre debajo de las capas vectoriales
   }
   document.getElementById('visor-fondo').addEventListener('change', function () { ponerFondo(this.value); });
 
