@@ -40,10 +40,16 @@
   mapa.on('click focus', function () { mapa.scrollWheelZoom.enable(); });
   mapa.getContainer().addEventListener('mouseleave', function () { mapa.scrollWheelZoom.disable(); });
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd', maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-  }).addTo(mapa);
+  // Mapa base gris claro (Esri Light Gray, sin clave de API), como el de referencia
+  function fondoGris() {
+    return L.layerGroup([
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 16, maxNativeZoom: 16, attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap' }),
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 16, maxNativeZoom: 16 })
+    ]);
+  }
+  fondoGris().addTo(mapa);
 
   // Bocadillo (estilo KKAA: foto a la izquierda, texto a la derecha)
   function bocadillo(c) {
@@ -141,9 +147,10 @@
   var visor = document.getElementById('visor');
   var vMapa = null, vCapas = [], vFondo = null, ultimoFoco = null;
   var FONDOS = {
-    gris: function () {
-      return L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 20,
-        attribution: '&copy; OpenStreetMap &copy; CARTO' });
+    gris: fondoGris,
+    osm: function () {
+      return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
     },
     ign: function () {
       return L.tileLayer('https://www.ign.es/wmts/ign-base?request=GetTile&service=WMTS&version=1.0.0&layer=IGNBaseTodo&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}',
