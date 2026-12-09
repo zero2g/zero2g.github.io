@@ -15,7 +15,7 @@
       </div>
     </div>
     <div class="tarjeta-dorso">
-      <h3>{{ pub.title }}</h3>
+      <h3 title="{{ pub.title | escape }}">{{ pub.title }}</h3>
       <p class="tarjeta-rol">{{ pub.authors }}{% if pub.year %} · {{ pub.year }}{% endif %}</p>
       <div class="tarjeta-bio">{{ resumen | markdownify }}</div>
       {% if pub.doi and pub.doi != "" %}<a class="tarjeta-doi" href="{{ pub.doi }}" target="_blank" rel="noopener">DOI ↗</a>
