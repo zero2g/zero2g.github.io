@@ -28,45 +28,66 @@ h3 { font-size: 1.5rem; margin: 1.6em 0 .4em; }
 
 .etiqueta { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: $color-acento; margin: 0 0 .6em; }
 .entradilla { font-size: 1.15rem; color: $color-texto-suave; max-width: $ancho-texto; }
+// Botones: pastilla redondeada con sombra desplazada (estilo Pulp)
 .boton {
-  display: inline-block; background: $color-destacado; color: #000; text-decoration: none; font-weight: 600;
-  padding: .6em 1.3em; border-radius: $radio; font-size: .9rem; letter-spacing: .03em;
-  &:hover { background: $azul; color: #fff; }
+  display: inline-block; background: $color-destacado; color: #000; text-decoration: none;
+  font-family: $fuente-titulos; font-weight: 700; font-size: 1rem;
+  padding: .65em 1.4em; border: 2px solid $color-texto; border-radius: 999px;
+  box-shadow: 3px 3px 0 $azul; transition: transform .15s ease, box-shadow .15s ease;
+  &:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 $azul; }
+  &:active { transform: translate(2px, 2px); box-shadow: 0 0 0 $azul; }
 }
 .aviso { color: $color-texto-suave; font-style: italic; }
 
 // ---------- Cabecera y menú
 .barra { border-bottom: 1px solid $color-linea; background: $color-fondo; position: sticky; top: 0; z-index: 5; }
-.barra-in { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+.barra-in { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
 .marca { text-decoration: none; color: $color-texto; display: flex; align-items: center; }
-.menu-boton { display: none; background: none; border: 1px solid $color-linea; border-radius: $radio; padding: .4em .9em; font: inherit; }
-.menu > ul { list-style: none; display: flex; gap: 1.6em; margin: 0; padding: 0; }
-.menu a { color: $color-texto; text-decoration: none; font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; }
-.menu a:hover, .menu a[aria-current] { color: $color-acento; }
+.menu-boton { display: none; background: $color-fondo-alt; border: 2px solid $azul; border-radius: 999px; padding: .4em 1em; color: $azul;
+  font-family: $fuente-titulos; font-weight: 700; font-size: .85rem; cursor: pointer; }
+// Menú principal: pastillas redondeadas con la tipografía de los títulos (Space Grotesk Bold)
+.menu > ul { list-style: none; display: flex; gap: .5em; margin: 0; padding: 0; align-items: center; }
+.menu > ul > li > a {
+  display: inline-block; color: $azul; text-decoration: none;
+  font-family: $fuente-titulos; font-weight: 700; font-size: .95rem; letter-spacing: -.005em;
+  padding: .45em 1.05em; border: 2px solid $azul; border-radius: 999px; background: transparent;
+  transition: background .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+  &:hover { background: $naranja; color: #000; border-color: $color-texto; transform: translate(-2px, -2px); box-shadow: 3px 3px 0 $azul; }
+  &[aria-current] { background: $azul; color: #fff; }
+  &[aria-current]:hover { background: $naranja; color: #000; }
+}
 .menu li { position: relative; }
 .menu li ul {
-  display: none; position: absolute; top: 100%; left: -1em; list-style: none; margin: 0; padding: .6em 0;
-  background: $color-fondo; border: 1px solid $color-linea; border-radius: $radio; min-width: 200px;
-  li a { display: block; padding: .4em 1em; text-transform: none; letter-spacing: 0; }
+  display: none; position: absolute; top: 100%; left: 0; list-style: none; margin: 0; padding: .7em .5em .5em;
+  min-width: 220px; z-index: 6;
+  &::before { content: ""; position: absolute; inset: .35em 0 0; background: $color-fondo-alt; border: 2px solid $azul; border-radius: 18px; box-shadow: 4px 4px 0 $azul; z-index: -1; }
+  li a { display: block; padding: .45em .9em; border-radius: 999px; color: $azul; text-decoration: none;
+    font-family: $fuente-titulos; font-weight: 700; font-size: .9rem;
+    &:hover { background: $azul-claro; }
+  }
 }
 .menu li:hover > ul, .menu li:focus-within > ul { display: block; }
-.idioma { order: 3; margin-left: 1.4em; text-decoration: none; color: $color-texto; font-size: .8rem; letter-spacing: .06em;
-  border: 1px solid $color-linea; border-radius: 999px; padding: .3em .9em; white-space: nowrap;
-  &:hover { border-color: $color-acento; }
-  .idioma-actual { color: $color-texto-suave; }
-  strong { color: $color-acento; font-weight: 600; }
+.idioma { order: 3; margin-left: .8em; text-decoration: none; color: $azul; white-space: nowrap;
+  font-family: $fuente-titulos; font-weight: 700; font-size: .85rem;
+  border: 2px solid $azul; border-radius: 999px; padding: .4em .9em; background: $azul-claro;
+  transition: transform .15s ease, box-shadow .15s ease;
+  &:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 $azul; }
+  .idioma-actual { opacity: .6; }
+  strong { color: $azul; font-weight: 700; }
 }
 .marca { margin-right: auto; }
 .menu { order: 2; }
 .menu-boton { order: 4; margin-left: .8em; }
 
-@media (max-width: 800px) {
+@media (max-width: 1000px) {
   .menu-boton { display: block; }
-  .menu { display: none; position: absolute; top: 64px; left: 0; right: 0; background: $color-fondo; border-bottom: 1px solid $color-linea; }
+  .menu { display: none; position: absolute; top: 72px; left: 0; right: 0; background: $color-fondo; border-bottom: 1px solid $color-linea; }
   .menu.abierto { display: block; }
-  .menu > ul { flex-direction: column; gap: 0; padding: .5em $espacio 1em; }
-  .menu li ul { display: block; position: static; border: 0; padding: 0 0 0 1em; }
-  .menu a { display: block; padding: .5em 0; }
+  .menu > ul { flex-direction: column; align-items: stretch; gap: .5em; padding: .8em $espacio 1.2em; }
+  .menu > ul > li > a { display: block; text-align: center; }
+  .menu li ul { display: block; position: static; padding: .3em 0 0 1.2em; min-width: 0;
+    &::before { display: none; }
+  }
 }
 
 // ---------- Portada y cabeceras de página
@@ -93,11 +114,11 @@ h3 { font-size: 1.5rem; margin: 1.6em 0 .4em; }
 
 // ---------- Proyecto
 .fases { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: $espacio; margin: 1.5em 0; }
-.fase { background: $color-fondo-alt; border-radius: $radio; padding: 1.4em;
-  h3 { margin-top: .2em; }
-  p { font-size: .95rem; }
+.fase { background: $azul-claro; border-radius: $radio; padding: 1.4em;
+  h3 { margin-top: .2em; color: $azul; }
+  p { font-size: .95rem; color: $color-texto; }
 }
-.fase-num { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: $color-acento; }
+.fase-num { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: $azul; font-weight: 600; }
 figure.ancha { margin: 2em 0; }
 .llamada { background: $color-fondo-alt; border-left: 4px solid $color-destacado; padding: 1.4em 1.8em; margin: 3em 0; max-width: $ancho-texto;
   h3 { margin-top: 0; }

@@ -88,13 +88,3 @@ El proyecto EMERGIA, que comenzó oficialmente el 1 de enero de 2023 y concluir�
 Actualmente, el equipo está ampliando las bases de datos SIG y las evaluaciones de vulnerabilidad macrosísmica a grandes áreas metropolitanas como Sevilla, Cádiz y Málaga, con herramientas de automatización en Python desarrolladas en el propio proyecto. Al mismo tiempo, se están realizando simulaciones numéricas no lineales avanzadas en más de 15 edificios representativos de toda la región. En los próximos meses, el proyecto prevé completar la aplicación y validación de estos métodos macrosísmicos en todos los municipios seleccionados.
 
 De cara al cierre del proyecto a finales de 2026, los últimos esfuerzos se centrarán en validar los modelos regionales frente a los análisis numéricos detallados, cerrar el catálogo técnico de soluciones sostenibles de rehabilitación sísmica y energética, y continuar con las actividades de formación académica y difusión.
-
-<figure class="ancha">
-  <img src="https://institucional.us.es/emc2100255/wp-content/uploads/2026/08/linea-de-tiempo.jpg" alt="Cronología del proyecto EMERGIA" loading="lazy">
-</figure>
-
-## Nuestro equipo de investigación
-
-El éxito del proyecto EMERGIA se debe a una red multidisciplinar de investigadores comprometidos, expertos internacionales y talento académico emergente. Combinamos el liderazgo académico con un conocimiento técnico especializado para abordar la vulnerabilidad sísmica de la vivienda social y promover la regeneración urbana sostenible.
-
-<p><a class="boton" href="{{ '/equipo/' | relative_url }}">Conoce al equipo</a></p>
