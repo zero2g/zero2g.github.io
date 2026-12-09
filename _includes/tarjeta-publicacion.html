@@ -1,0 +1,24 @@
+{%- comment -%}
+  Tarjeta del mosaico de publicaciones: por delante la portada con velo azul y el título;
+  al pasar el cursor (o tocarla en el móvil) gira y muestra, en naranja, autores, resumen y DOI.
+{%- endcomment -%}
+{%- assign pub = include.pub -%}
+{%- if include.lang == "en" -%}{%- assign resumen = pub.summary_en -%}{%- else -%}{%- assign resumen = pub.summary -%}{%- endif -%}
+<article class="tarjeta tarjeta-pub" tabindex="0" aria-label="{{ pub.title | escape }}">
+  <div class="tarjeta-giro">
+    <div class="tarjeta-frente">
+      {% if pub.cover and pub.cover != "" %}<img src="{{ pub.cover | relative_url }}" alt="" loading="lazy">{% endif %}
+      <span class="tarjeta-velo" aria-hidden="true"></span>
+      <div class="tarjeta-nombre">
+        <h3>{{ pub.title }}</h3>
+        {% if pub.year %}<p>{{ pub.year }}</p>{% endif %}
+      </div>
+    </div>
+    <div class="tarjeta-dorso">
+      <h3>{{ pub.title }}</h3>
+      <p class="tarjeta-rol">{{ pub.authors }}{% if pub.year %} · {{ pub.year }}{% endif %}</p>
+      <div class="tarjeta-bio">{{ resumen | markdownify }}</div>
+      {% if pub.doi and pub.doi != "" %}<a class="tarjeta-doi" href="{{ pub.doi }}" target="_blank" rel="noopener">DOI ↗</a>{% endif %}
+    </div>
+  </div>
+</article>
