@@ -1,0 +1,54 @@
+{%- comment -%}
+  Página única «Quiénes somos»: equipo de investigación, equipo de apoyo, colaboradores
+  e instituciones asociadas. Los textos de cada apartado están en _data/quienes-somos.yml.
+{%- endcomment -%}
+{%- assign L = page.lang | default: "es" -%}
+{%- assign Q = site.data["quienes-somos"][L] -%}
+{%- assign equipo = site.personas | where: "group", "equipo" | sort: "order" -%}
+{%- assign colaboradores = site.personas | where: "group", "colaborador" | sort: "order" -%}
+
+<p class="quienes-intro">{{ Q.intro }}</p>
+
+<nav class="quienes-indice" aria-label="{{ Q.indice }}">
+  <a href="#equipo-investigacion">{{ Q.investigacion.titulo }}</a>
+  <a href="#equipo-apoyo">{{ Q.apoyo.titulo }}</a>
+  <a href="#colaboradores">{{ Q.colaboradores.titulo }}</a>
+  <a href="#instituciones">{{ Q.instituciones.titulo }}</a>
+</nav>
+
+<section class="quienes-seccion" id="equipo-investigacion">
+  <h2>{{ Q.investigacion.titulo }}</h2>
+  <p>{{ Q.investigacion.texto }}</p>
+  <div class="mosaico">
+    {% for per in equipo %}{% if per.team == "lead" %}{% include tarjeta-persona.html persona=per lang=L %}{% endif %}{% endfor %}
+  </div>
+</section>
+
+<section class="quienes-seccion" id="equipo-apoyo">
+  <h2>{{ Q.apoyo.titulo }}</h2>
+  <p>{{ Q.apoyo.texto }}</p>
+  <div class="mosaico">
+    {% for per in equipo %}{% if per.team != "lead" %}{% include tarjeta-persona.html persona=per lang=L %}{% endif %}{% endfor %}
+  </div>
+</section>
+
+<section class="quienes-seccion" id="colaboradores">
+  <h2>{{ Q.colaboradores.titulo }}</h2>
+  <p>{{ Q.colaboradores.texto }}</p>
+  <div class="mosaico">
+    {% for per in colaboradores %}{% include tarjeta-persona.html persona=per lang=L %}{% endfor %}
+  </div>
+</section>
+
+<section class="quienes-seccion" id="instituciones">
+  <h2>{{ Q.instituciones.titulo }}</h2>
+  <p>{{ Q.instituciones.texto }}</p>
+  {% for grupo in Q.instituciones.grupos %}
+  <h3>{{ grupo.titulo }}</h3>
+  <ul class="instituciones">
+    {% for i in grupo.lista %}<li><strong>{{ i.nombre }}</strong><span>{{ i.lugar }}</span></li>{% endfor %}
+  </ul>
+  {% endfor %}
+</section>
+
+<script src="{{ '/assets/js/mosaico.js' | relative_url }}"></script>

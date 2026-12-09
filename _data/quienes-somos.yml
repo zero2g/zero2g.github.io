@@ -1,0 +1,60 @@
+# Textos de la página «Quiénes somos» / «About us», en cada idioma.
+# Las personas están en _personas/ (un archivo por persona).
+
+es:
+  intro: "El proyecto EMERGIA, liderado por la Universidad de Sevilla, lo impulsa una red multidisciplinar de investigadores, instituciones académicas y talento emergente."
+  indice: "Apartados de la página"
+  investigacion:
+    titulo: "Equipo de investigación"
+    texto: "La investigación la dirige Beatriz Zapico Blanco, investigadora distinguida EMERGIA en la Escuela Técnica Superior de Arquitectura de la Universidad de Sevilla, con más de veinte años de experiencia en evaluación sísmica y estructural."
+  apoyo:
+    titulo: "Equipo de apoyo"
+    texto: "Estudiantes de grado y máster de Arquitectura e Ingeniería de Caminos que, como alumnos internos, participan en las campañas de campo, la recuperación y digitalización de documentación, la caracterización de edificios, las bases de datos SIG y la modelización numérica."
+  colaboradores:
+    titulo: "Colaboradores"
+    texto: "Investigadores de universidades españolas y extranjeras que aportan su experiencia en ingeniería sísmica, dinámica estructural, geofísica y modelización del riesgo, y enriquecen el proyecto con una mirada externa."
+  instituciones:
+    titulo: "Instituciones asociadas"
+    texto: "El proyecto se apoya en una amplia red de socios que trabajan juntos para mitigar la vulnerabilidad sísmica y promover la regeneración urbana."
+    grupos:
+      - titulo: "Internacionales"
+        lista:
+          - { nombre: "Universidad de Génova (UNIGE)", lugar: "Italia" }
+          - { nombre: "University College London (UCL)", lugar: "Reino Unido" }
+          - { nombre: "Universidad Tecnológica de Delft (TU Delft)", lugar: "Países Bajos" }
+          - { nombre: "Universidad Nacional Autónoma de México (UNAM)", lugar: "México" }
+          - { nombre: "Universidad de Oporto (U.PORTO)", lugar: "Portugal" }
+      - titulo: "Nacionales"
+        lista:
+          - { nombre: "Universidad de Granada", lugar: "Granada" }
+          - { nombre: "Universidad Politécnica de Madrid (UPM)", lugar: "Madrid" }
+          - { nombre: "Universidad de Huelva", lugar: "Huelva" }
+
+en:
+  intro: "The EMERGIA project, led by the University of Seville, is driven by a multidisciplinary network of researchers, academic institutions, and emerging talent."
+  indice: "Page sections"
+  investigacion:
+    titulo: "Research team"
+    texto: "The research is led by Beatriz Zapico Blanco, EMERGIA distinguished researcher at the School of Architecture of the University of Seville, with more than twenty years of experience in seismic and structural assessment."
+  apoyo:
+    titulo: "Support team"
+    texto: "Undergraduate and master's students of Architecture and Civil Engineering who, as research interns, take part in field campaigns, archival retrieval and digitization, building characterization, GIS databases and numerical modeling."
+  colaboradores:
+    titulo: "Collaborators"
+    texto: "Researchers from Spanish and international universities who bring their expertise in earthquake engineering, structural dynamics, geophysics and risk modeling, enriching the project with an external perspective."
+  instituciones:
+    titulo: "Partner institutions"
+    texto: "The project relies on a wide network of partners working together to mitigate seismic vulnerability and promote urban regeneration."
+    grupos:
+      - titulo: "International"
+        lista:
+          - { nombre: "University of Genoa (UNIGE)", lugar: "Italy" }
+          - { nombre: "University College London (UCL)", lugar: "United Kingdom" }
+          - { nombre: "Delft University of Technology (TU Delft)", lugar: "Netherlands" }
+          - { nombre: "National Autonomous University of Mexico (UNAM)", lugar: "Mexico" }
+          - { nombre: "University of Porto (U.PORTO)", lugar: "Portugal" }
+      - titulo: "National"
+        lista:
+          - { nombre: "University of Granada", lugar: "Granada" }
+          - { nombre: "Technical University of Madrid (UPM)", lugar: "Madrid" }
+          - { nombre: "University of Huelva", lugar: "Huelva" }

@@ -10,6 +10,14 @@ es:
   contacto_url: "/contacto/"
   proyecto: "proyecto"
   proyecto_actual: "Proyecto actual"
+  contacto_pagina:
+    intro: "Si el proyecto EMERGIA te parece interesante, quieres explorar posibles colaboraciones o recibir información más detallada sobre nuestra investigación, escríbenos."
+    escribenos: "Escríbenos"
+    asunto: "Proyecto EMERGIA"
+    correo: "Correo"
+    donde: "Dónde estamos"
+    abrir_maps: "Abrir en Google Maps"
+    mapa_aria: "Mapa con la ubicación de la Escuela Técnica Superior de Arquitectura de Sevilla"
   mapa:
     ciudades: "Ciudades"
     con_datos: "Base de datos disponible"
@@ -41,6 +49,14 @@ en:
   contacto_url: "/en/contact/"
   proyecto: "project"
   proyecto_actual: "Current project"
+  contacto_pagina:
+    intro: "If you found the EMERGIA project interesting, wish to explore potential collaborations, or would like to receive more detailed information about our research, we invite you to reach out."
+    escribenos: "Write to us"
+    asunto: "EMERGIA project"
+    correo: "Email"
+    donde: "Where we are"
+    abrir_maps: "Open in Google Maps"
+    mapa_aria: "Map showing the location of the School of Architecture of Seville"
   mapa:
     ciudades: "Cities"
     con_datos: "Database available"
