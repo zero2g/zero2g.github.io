@@ -17,6 +17,8 @@ Web estática generada con [Jekyll](https://jekyllrb.com). El contenido está en
 | `_personas/` | Un archivo por miembro del equipo o colaborador, con biografía en los dos idiomas |
 | `_data/proyecto.yml` | Contacto, financiación y logos |
 | `_data/menu.yml` | Menú principal (español e inglés) |
+| `_data/ciudades.yml` | Ciudades del mapa interactivo |
+| `assets/gpkg/` | Geopackages de cada ciudad (se convierten a GeoJSON al publicar con `.github/scripts/gpkg_a_geojson.py`) |
 | `_layouts/`, `_includes/` | Plantillas: cabecera, menú, pie, fichas |
 | `_sass/_variables.scss` | Paleta, tipografías y tamaños (guía de estilo de zero2g en Figma) |
 | `assets/` | CSS e imágenes |

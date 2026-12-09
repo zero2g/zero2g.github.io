@@ -33,6 +33,23 @@ jobs:
           curl -fsSL -o assets/fonts/montserrat-400.woff2     $base/montserrat@latest/latin-400-normal.woff2
           curl -fsSL -o assets/fonts/montserrat-600.woff2     $base/montserrat@latest/latin-600-normal.woff2
           ls -l assets/fonts
+      # Leaflet (librería del mapa interactivo), servida desde la propia web
+      - name: Descargar Leaflet
+        run: |
+          mkdir -p assets/vendor/leaflet/images
+          base=https://unpkg.com/leaflet@1.9.4/dist
+          curl -fsSL -o assets/vendor/leaflet/leaflet.js  $base/leaflet.js
+          curl -fsSL -o assets/vendor/leaflet/leaflet.css $base/leaflet.css
+          for img in layers.png layers-2x.png marker-icon.png marker-icon-2x.png marker-shadow.png; do
+            curl -fsSL -o assets/vendor/leaflet/images/$img $base/images/$img
+          done
+      # Geopackages de las ciudades (assets/gpkg/*.gpkg) -> capas GeoJSON para el visor del mapa
+      - name: Convertir geopackages
+        run: |
+          if ls assets/gpkg/*.gpkg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin
+          fi
+          python3 .github/scripts/gpkg_a_geojson.py
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./
