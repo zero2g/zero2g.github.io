@@ -2,7 +2,7 @@
 title: "Bespoke footbridge for studying pedestrian-structure interaction with vertical vibration"
 authors: "Beatriz Zapico Blanco"
 type: paper   # paper | tfg-tfm | other
-year:    # PENDIENTE
+year: 2025
 doi: "https://doi.org/10.1061/JBENF2.BEENG-6562"
 cover: ""
 order: 10

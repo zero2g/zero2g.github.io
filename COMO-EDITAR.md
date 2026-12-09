@@ -26,6 +26,7 @@ authors: "Nombre Apellido, Nombre Apellido"
 type: paper        # paper = Research Papers · tfg-tfm = TFG/TFM · other = Others
 year: 2026
 doi: "https://doi.org/10.xxxx/xxxxx"
+repositorio: ""    # si no hay DOI: enlace de idUS, p. ej. https://hdl.handle.net/11441/12345
 cover: ""          # imagen de portada (opcional), p. ej. /assets/img/publicaciones/16.jpg
 order: 160         # posición en la lista (menor = más arriba)
 summary: >-

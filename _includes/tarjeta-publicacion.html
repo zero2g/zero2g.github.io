@@ -18,7 +18,8 @@
       <h3>{{ pub.title }}</h3>
       <p class="tarjeta-rol">{{ pub.authors }}{% if pub.year %} · {{ pub.year }}{% endif %}</p>
       <div class="tarjeta-bio">{{ resumen | markdownify }}</div>
-      {% if pub.doi and pub.doi != "" %}<a class="tarjeta-doi" href="{{ pub.doi }}" target="_blank" rel="noopener">DOI ↗</a>{% endif %}
+      {% if pub.doi and pub.doi != "" %}<a class="tarjeta-doi" href="{{ pub.doi }}" target="_blank" rel="noopener">DOI ↗</a>
+      {% elsif pub.repositorio and pub.repositorio != "" %}<a class="tarjeta-doi" href="{{ pub.repositorio }}" target="_blank" rel="noopener" title="idUS · Depósito de Investigación de la Universidad de Sevilla">idUS ↗</a>{% endif %}
     </div>
   </div>
 </article>

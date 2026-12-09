@@ -2,8 +2,9 @@
 title: "Influence of soil to structure interaction in dynamic loading of typical Spanish RC residential building from the '60s"
 authors: "Beatriz Zapico-Blanco, Manuel Vázquez-Boza, Jesús Fabra Forján, Diego Francisco Fernández, Celia Montesinos Gañán"
 type: paper   # paper | tfg-tfm | other
-year:    # PENDIENTE
-doi: ""   # PENDIENTE: enlace DOI
+year: 2024
+doi: ""
+repositorio: "https://hdl.handle.net/11441/179084"   # idUS (Universidad de Sevilla)
 cover: "https://institucional.us.es/emc2100255/wp-content/uploads/2026/03/image-5.png"
 order: 60
 

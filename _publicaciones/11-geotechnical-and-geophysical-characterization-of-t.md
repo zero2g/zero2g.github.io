@@ -2,8 +2,8 @@
 title: "Geotechnical and geophysical characterization of the subsoil in Isla Cristina (Gulf of Cádiz) for seismic and tsunami vulnerability analysis. Urban resilience strategy"
 authors: "Francisco M. Alonso-Chaves, David Amador Luna, Beatriz Zapico, Encarnación García-Navarro, Juan Antonio Morales, Manuel Vázquez-Boza, Rafael Vidal Garduño, Concepción García Yórquez, Carlos Baena, Ángela Macías Pérez"
 type: paper   # paper | tfg-tfm | other
-year:    # PENDIENTE
-doi: ""   # PENDIENTE: enlace DOI
+year: 2026
+doi: "https://doi.org/10.55407/geogaceta117222"
 cover: "https://institucional.us.es/emc2100255/wp-content/uploads/2026/04/image-3.png"
 order: 110
 
