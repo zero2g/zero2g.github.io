@@ -18,11 +18,20 @@ Web estática generada con [Jekyll](https://jekyllrb.com). El contenido está en
 | `_data/proyecto.yml` | Contacto, financiación y logos |
 | `_data/menu.yml` | Menú principal (español e inglés) |
 | `_layouts/`, `_includes/` | Plantillas: cabecera, menú, pie, fichas |
-| `_sass/_variables.scss` | Colores, tipografías y tamaños |
+| `_sass/_variables.scss` | Paleta, tipografías y tamaños (guía de estilo de zero2g en Figma) |
 | `assets/` | CSS e imágenes |
 | `.github/workflows/pages.yml` | Publicación automática |
 
 Para editar contenido, ver **[COMO-EDITAR.md](COMO-EDITAR.md)**.
+
+## Guía de estilo
+
+Paleta y tipografías tomadas de la guía de estilo de zero2g en Figma:
+
+- **Colores**: naranja `#ff7502`, azul `#1900ab`, azul claro `#6cb0ff` y fondo `#f8f8f8`.
+- **Tipografías**: Tiny5 (logotipo), Space Grotesk Bold (títulos) y Montserrat (texto).
+
+Las tipografías no se guardan en el repositorio: se descargan de Fontsource al publicar (ver `.github/workflows/pages.yml`) y se sirven desde la propia web.
 
 ## Publicación
 

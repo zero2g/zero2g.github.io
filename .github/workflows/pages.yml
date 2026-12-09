@@ -22,6 +22,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Tipografías de la guía de estilo (Tiny5, Space Grotesk, Montserrat), descargadas de Fontsource
+      # y servidas desde la propia web: así no se llama a Google Fonts desde el navegador del visitante.
+      - name: Descargar tipografías
+        run: |
+          mkdir -p assets/fonts
+          base=https://cdn.jsdelivr.net/fontsource/fonts
+          curl -fsSL -o assets/fonts/tiny5-400.woff2          $base/tiny5@latest/latin-400-normal.woff2
+          curl -fsSL -o assets/fonts/space-grotesk-700.woff2  $base/space-grotesk@latest/latin-700-normal.woff2
+          curl -fsSL -o assets/fonts/montserrat-400.woff2     $base/montserrat@latest/latin-400-normal.woff2
+          curl -fsSL -o assets/fonts/montserrat-600.woff2     $base/montserrat@latest/latin-600-normal.woff2
+          ls -l assets/fonts
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./
