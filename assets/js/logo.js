@@ -1,5 +1,6 @@
-// Logotipo zero2g: las dos tintas se separan en la dirección del ratón,
-// como el logo de Pulp. Desplazamiento máximo: 3 px en horizontal y 2 px en vertical.
+// Logotipo zero2g (cabecera y salvapantallas): las dos tintas se separan en la dirección del ratón,
+// como el logo de Pulp. Desplazamiento base: hasta 3 px en horizontal y 2 px en vertical
+// (el salvapantallas lo multiplica con --k en el CSS).
 (function () {
   var logos = document.querySelectorAll('.logo');
   if (!logos.length) return;
