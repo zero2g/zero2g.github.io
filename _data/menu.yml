@@ -12,6 +12,8 @@ es:
       - { titulo: Otros, url: /publicaciones/otros/ }
   - titulo: Resultados
     url: /resultados/
+  - titulo: Mapa
+    url: /mapa/
   - titulo: Quiénes somos
     url: /sobre-nosotros/
     sub:
@@ -31,6 +33,8 @@ en:
       - { titulo: Others, url: /en/publications/others/ }
   - titulo: Results
     url: /en/results/
+  - titulo: Map
+    url: /en/map/
   - titulo: About us
     url: /en/about-us/
     sub:

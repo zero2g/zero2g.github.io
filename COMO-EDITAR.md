@@ -70,3 +70,12 @@ Las fotos se suben a `assets/img/personas/` (cuadradas, unos 400 × 400 px).
 ## Diseño
 
 Colores, tipografías y tamaños están en `_sass/_variables.scss`. El resto de estilos, en `assets/css/main.scss`.
+
+## Mapa interactivo (página Mapa / Map)
+
+- **Ciudades**: `_data/ciudades.yml`. Cada ciudad tiene nombre, coordenadas, zoom del visor, foto, descripción (ES/EN) y estado:
+  - `completa`: aparece como punto en el mapa, con bocadillo y visor de capas.
+  - `parcial`: solo aparece en la lista de la izquierda, como «en elaboración».
+- **Foto del bocadillo**: súbela a `assets/img/ciudades/` y pon la ruta en `foto:` (por ejemplo `/assets/img/ciudades/huelva.jpg`). Horizontal o cuadrada, unos 600 px.
+- **Geopackage**: súbelo a `assets/gpkg/` con el mismo nombre que el `id` de la ciudad (por ejemplo `assets/gpkg/huelva.gpkg`). Al publicar, cada capa se convierte automáticamente para el visor (en coordenadas WGS84) y el botón «Descargar geopackage» se activa. Mientras no haya geopackage, el visor muestra capas de demostración con datos ficticios.
+- Consejo: GitHub no acepta archivos de más de 100 MB, y en la web conviene que cada capa pese pocos MB. Si una capa es muy pesada, simplifica la geometría en QGIS antes de guardarla.

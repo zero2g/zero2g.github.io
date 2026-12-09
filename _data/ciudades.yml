@@ -1,0 +1,91 @@
+# Ciudades del mapa interactivo (página Mapa / Map).
+#
+# estado:
+#   completa  → punto en el mapa, bocadillo con foto y visor de capas
+#   parcial   → solo aparece en la lista de la izquierda (base de datos en elaboración)
+#
+# Geopackage: se guarda en assets/gpkg/<id>.gpkg (por ejemplo assets/gpkg/huelva.gpkg).
+# Al publicar, cada capa se convierte automáticamente para verla en el visor.
+# Mientras no exista el archivo, el visor muestra capas de demostración.
+#
+# foto: ruta a una imagen (p. ej. /assets/img/ciudades/huelva.jpg). Vacía = recuadro de color.
+
+- id: huelva
+  nombre: Huelva
+  provincia: Huelva
+  estado: completa
+  lat: 37.2614
+  lon: -6.9447
+  zoom: 14
+  foto: ""
+  descripcion:
+    es: "Ciudad piloto del proyecto: primera base de datos SIG de las barriadas de vivienda social de 1950–1975."
+    en: "Pilot city of the project: first GIS database of the 1950–1975 social housing neighbourhoods."
+
+- id: sevilla
+  nombre: Sevilla
+  provincia: Sevilla
+  estado: completa
+  lat: 37.3891
+  lon: -5.9845
+  zoom: 13
+  foto: ""
+  descripcion:
+    es: "Base de datos de exposición a escala metropolitana, generada con herramientas automatizadas en Python."
+    en: "Metropolitan-scale exposure database, generated with automated Python tools."
+
+- id: ayamonte
+  nombre: Ayamonte
+  provincia: Huelva
+  estado: completa
+  lat: 37.2130
+  lon: -7.4060
+  zoom: 15
+  foto: ""
+  descripcion:
+    es: "Evaluación macrosísmica de las barriadas, en una zona de alto riesgo cercana a la falla Azores-Gibraltar."
+    en: "Macroseismic assessment of the neighbourhoods, in a high-risk area near the Azores-Gibraltar fault."
+
+- id: isla-cristina
+  nombre: Isla Cristina
+  provincia: Huelva
+  estado: completa
+  lat: 37.1990
+  lon: -7.3200
+  zoom: 15
+  foto: ""
+  descripcion:
+    es: "Caracterización del subsuelo y vulnerabilidad sísmica y frente a tsunami (proyecto derivado FECYT)."
+    en: "Subsoil characterisation and seismic and tsunami vulnerability (FECYT spin-off project)."
+
+- id: cadiz
+  nombre: Cádiz
+  provincia: Cádiz
+  estado: parcial
+  lat: 36.5271
+  lon: -6.2886
+  zoom: 14
+
+- id: jerez
+  nombre: Jerez de la Frontera
+  provincia: Cádiz
+  estado: parcial
+  lat: 36.6850
+  lon: -6.1261
+  zoom: 14
+
+- id: malaga
+  nombre: Málaga
+  provincia: Málaga
+  estado: parcial
+  lat: 36.7213
+  lon: -4.4214
+  zoom: 13
+
+- id: granada
+  nombre: Granada
+  provincia: Granada
+  estado: parcial
+  lat: 37.1773
+  lon: -3.5986
+  zoom: 14

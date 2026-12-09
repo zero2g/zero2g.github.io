@@ -1,0 +1,73 @@
+{%- comment -%}
+  Mapa interactivo de España (página Mapa / Map).
+  Datos de las ciudades: _data/ciudades.yml · Lógica: assets/js/mapa.js · Estilos: assets/css/main.scss
+{%- endcomment -%}
+{%- assign L = page.lang | default: "es" -%}
+{%- assign TM = site.data.textos[L].mapa -%}
+{%- assign ciudades = site.data.ciudades -%}
+<link rel="stylesheet" href="{{ '/assets/vendor/leaflet/leaflet.css' | relative_url }}">
+
+<section class="mapa-app" aria-label="{{ page.title }}">
+  <aside class="mapa-lista">
+    <h2>{{ TM.ciudades }}</h2>
+    <ul>
+      {% for c in ciudades %}{% if c.estado == "completa" %}
+      <li><button type="button" class="mapa-ciudad" data-id="{{ c.id }}">
+        <span class="punto" aria-hidden="true"></span><span class="nombre">{{ c.nombre }}</span>
+        <span class="estado">{{ TM.con_datos }}</span>
+      </button></li>
+      {% endif %}{% endfor %}
+      {% for c in ciudades %}{% if c.estado != "completa" %}
+      <li><button type="button" class="mapa-ciudad parcial" data-id="{{ c.id }}">
+        <span class="punto" aria-hidden="true"></span><span class="nombre">{{ c.nombre }}</span>
+        <span class="estado">{{ TM.en_elaboracion }}</span>
+      </button></li>
+      {% endif %}{% endfor %}
+    </ul>
+  </aside>
+  <div class="mapa-espana" id="mapa-espana"></div>
+</section>
+
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-labelledby="visor-titulo">
+  <header class="visor-barra">
+    <h2 id="visor-titulo"></h2>
+    <label class="visor-fondo">{{ TM.fondo }}
+      <select id="visor-fondo">
+        <option value="gris">CARTO · gris</option>
+        <option value="ign">IGN · mapa base</option>
+        <option value="pnoa">PNOA · ortofoto</option>
+        <option value="ninguno">—</option>
+      </select>
+    </label>
+    <a class="visor-boton" id="visor-descargar" download>{{ TM.descargar }}</a>
+    <button type="button" class="visor-boton visor-cerrar" id="visor-cerrar" aria-label="{{ TM.cerrar }}">✕</button>
+  </header>
+  <div class="visor-cuerpo">
+    <aside class="visor-capas">
+      <h3>{{ TM.capas }}</h3>
+      <p class="visor-aviso" id="visor-aviso" hidden></p>
+      <ul id="visor-lista-capas"></ul>
+    </aside>
+    <div class="visor-mapa" id="visor-mapa"></div>
+  </div>
+  <footer class="visor-estado" id="visor-estado"></footer>
+</div>
+
+<script>
+  window.ZERO2G_MAPA = {
+    base: {{ site.baseurl | jsonify }},
+    lang: {{ L | jsonify }},
+    t: {{ TM | jsonify }},
+    ciudades: [
+      {% for c in ciudades %}{
+        id: {{ c.id | jsonify }}, nombre: {{ c.nombre | jsonify }}, provincia: {{ c.provincia | jsonify }},
+        estado: {{ c.estado | jsonify }}, lat: {{ c.lat }}, lon: {{ c.lon }}, zoom: {{ c.zoom | default: 14 }},
+        foto: {% if c.foto and c.foto != "" %}{{ c.foto | relative_url | jsonify }}{% else %}""{% endif %},
+        descripcion: {% if c.descripcion %}{{ c.descripcion[L] | jsonify }}{% else %}""{% endif %}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  };
+</script>
+<script src="{{ '/assets/vendor/leaflet/leaflet.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/mapa.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
