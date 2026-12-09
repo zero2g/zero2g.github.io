@@ -2,8 +2,8 @@
 title: "Seismic Noise Recording in Holocene Fluvio-Marine Systems: Preliminary Results and Implications for the Vulnerability Assessment of Isla Cristina (Huelva, Spain)"
 authors: "David Amador Luna, Francisco Manuel Alonso-Chaves, Ángela Macías Pérez, Carlos Baena Arrabal, Manuel Vázquez-Boza, and Beatriz Zapico-Blanco"
 type: paper   # paper | tfg-tfm | other
-year:    # PENDIENTE
-doi: ""   # PENDIENTE: enlace DOI
+year: 2026
+doi: "https://doi.org/10.1007/978-3-032-13225-3_50"
 cover: "https://institucional.us.es/emc2100255/wp-content/uploads/2026/04/image-4.png"
 order: 120
 
