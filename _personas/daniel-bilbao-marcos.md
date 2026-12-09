@@ -13,5 +13,5 @@ bio: >-
 
 # Biografía en inglés
 bio_en: >-
-  Currently in my final year of Architecture Foundations, I have joined this project´s team to gain hands-on experience in research and academic publications. My role involves developing visual figures, numerical modeling, and the detailed characterization of buildings
+  Currently in my final year of Fundamentals of Architecture, I have joined this project´s team to gain hands-on experience in research and academic publications. My role involves developing visual figures, numerical modeling, and the detailed characterization of buildings.
 ---
