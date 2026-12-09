@@ -1,6 +1,5 @@
 {%- assign lista = site.publicaciones | where: "type", include.tipo | sort: "order" -%}
 {% if lista.size > 0 %}
-<p class="aviso">{{ site.data.textos[page.lang].ver_resumen }}</p>
 <div class="mosaico mosaico-pub">
   {% for pub in lista %}{% include tarjeta-publicacion.html pub=pub lang=page.lang %}{% endfor %}
 </div>

@@ -7,7 +7,6 @@ etiqueta: Quiénes somos
 entradilla: Expertos nacionales e internacionales que aportan su conocimiento al proyecto EMERGIA.
 ---
 {% assign colaboradores = site.personas | where: "group", "colaborador" | sort: "order" %}
-<p class="aviso">{{ site.data.textos[page.lang].ver_bio }}</p>
 
 <div class="mosaico">
 {% for per in colaboradores %}{% include tarjeta-persona.html persona=per lang=page.lang %}{% endfor %}

@@ -7,7 +7,6 @@ etiqueta: About us
 entradilla: International and national experts who contribute their knowledge to the EMERGIA project.
 ---
 {% assign colaboradores = site.personas | where: "group", "colaborador" | sort: "order" %}
-<p class="aviso">{{ site.data.textos[page.lang].ver_bio }}</p>
 
 <div class="mosaico">
 {% for per in colaboradores %}{% include tarjeta-persona.html persona=per lang=page.lang %}{% endfor %}
