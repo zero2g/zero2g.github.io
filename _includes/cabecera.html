@@ -3,7 +3,12 @@
 <header class="barra">
   <div class="envoltura barra-in">
     <a class="marca" href="{{ T.inicio_url | relative_url }}">
-      <strong>{{ site.data.proyecto.grupo }}</strong>
+      {%- assign g = site.data.proyecto.grupo -%}
+      <span class="logo">
+        <span class="logo-base">{{ g }}</span>
+        <i class="logo-a" aria-hidden="true">{{ g }}</i>
+        <i class="logo-b" aria-hidden="true">{{ g }}</i>
+      </span>
     </a>
     <a class="idioma" href="{{ url_otro | relative_url }}" hreflang="{{ otro }}" lang="{{ otro }}" title="{{ T.idioma_otro_titulo }}">
       <span class="idioma-actual" aria-hidden="true">{{ L | upcase }}</span> / <strong>{{ T.idioma_otro }}</strong>

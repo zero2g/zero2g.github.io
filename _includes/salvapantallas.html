@@ -1,6 +1,7 @@
 {%- comment -%}
   Salvapantallas de entrada (solo en la portada, ES y EN).
-  Degradado de blanco a naranja con grano de risografía y "zero2g" en el centro.
+  Degradado esférico naranja-blanco con grano de risografía y "zero2g" en el centro,
+  en Tiny5 con dos tintas (blanco y azul) que se desplazan con el ratón, como el logo.
   Al hacer clic (o pulsar Intro) desaparece y se ve la web.
   Se muestra una vez por visita: si el visitante vuelve a la portada en la misma
   sesión del navegador, no se repite.
@@ -9,7 +10,11 @@
         aria-label="{% if page.lang == 'en' %}Enter the website{% else %}Entrar en la web{% endif %}">
   <span class="salvapantallas-grano" aria-hidden="true"></span>
   <span class="salvapantallas-tramado" aria-hidden="true"></span>
-  <span class="salvapantallas-texto">zero2g</span>
+  <span class="salvapantallas-texto logo logo-grande" aria-hidden="true">
+    <span class="logo-base">zero2g</span>
+    <i class="logo-b">zero2g</i>
+    <i class="logo-a">zero2g</i>
+  </span>
 </button>
 <script>
   (function () {
