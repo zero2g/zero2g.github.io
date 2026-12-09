@@ -1,23 +1,10 @@
 ---
-lang: en
-ref: equipo
+layout: null
 permalink: /en/team/
-title: Team
-etiqueta: About us
-entradilla: Academic leadership and emerging talent working together on the seismic vulnerability of Andalusian social housing.
+sitemap: false
 ---
-{% assign equipo = site.personas | where: "group", "equipo" | sort: "order" %}
-
-<h2>Research team</h2>
-
-<div class="mosaico">
-{% for per in equipo %}{% if per.team == "lead" %}{% include tarjeta-persona.html persona=per lang=page.lang %}{% endif %}{% endfor %}
-</div>
-
-<h2>Support team</h2>
-
-<div class="mosaico">
-{% for per in equipo %}{% if per.team != "lead" %}{% include tarjeta-persona.html persona=per lang=page.lang %}{% endif %}{% endfor %}
-</div>
-
-<script src="{{ '/assets/js/mosaico.js' | relative_url }}"></script>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>zero2g</title>
+<meta http-equiv="refresh" content="0; url={{ '/en/about-us/#equipo-investigacion' | relative_url }}">
+<link rel="canonical" href="{{ '/en/about-us/#equipo-investigacion' | absolute_url }}"><meta name="robots" content="noindex"></head>
+<body><a href="{{ '/en/about-us/#equipo-investigacion' | relative_url }}">{{ '/en/about-us/#equipo-investigacion' | relative_url }}</a></body></html>

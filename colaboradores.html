@@ -1,15 +1,10 @@
 ---
-lang: es
-ref: colaboradores
+layout: null
 permalink: /colaboradores/
-title: Colaboradores
-etiqueta: Quiénes somos
-entradilla: Expertos nacionales e internacionales que aportan su conocimiento al proyecto EMERGIA.
+sitemap: false
 ---
-{% assign colaboradores = site.personas | where: "group", "colaborador" | sort: "order" %}
-
-<div class="mosaico">
-{% for per in colaboradores %}{% include tarjeta-persona.html persona=per lang=page.lang %}{% endfor %}
-</div>
-
-<script src="{{ '/assets/js/mosaico.js' | relative_url }}"></script>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>zero2g</title>
+<meta http-equiv="refresh" content="0; url={{ '/sobre-nosotros/#colaboradores' | relative_url }}">
+<link rel="canonical" href="{{ '/sobre-nosotros/#colaboradores' | absolute_url }}"><meta name="robots" content="noindex"></head>
+<body><a href="{{ '/sobre-nosotros/#colaboradores' | relative_url }}">{{ '/sobre-nosotros/#colaboradores' | relative_url }}</a></body></html>

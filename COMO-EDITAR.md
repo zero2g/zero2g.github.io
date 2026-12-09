@@ -65,6 +65,9 @@ Las fotos se suben a `assets/img/personas/` (cuadradas, unos 400 × 400 px).
 
 - **Contacto, financiación y logos**: `_data/proyecto.yml`
 - **Menú**: `_data/menu.yml`
+- **Quiénes somos**: textos de cada apartado e instituciones asociadas en `_data/quienes-somos.yml`; las personas, en `_personas/`.
+- **Contacto**: correo, dirección y coordenadas del mapa en `_data/proyecto.yml` → `contacto`.
+- **Proyecto**: cada tarjeta del carrusel es un bloque `<article class="diapo">` en `proyecto.md` (y `en/project.md`). Para añadir una, copia un bloque entero y cambia el número, el título y el texto.
 - **Textos de las páginas**: en español, `index.md` (inicio), `proyecto.md`, `resultados.md`, `sobre-nosotros.md`, `contacto.html`; en inglés, los equivalentes dentro de `en/`
 
 ## Diseño

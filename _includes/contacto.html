@@ -1,0 +1,43 @@
+{%- comment -%} Página de contacto (ES/EN). Datos en _data/proyecto.yml → contacto. {%- endcomment -%}
+{%- assign L = page.lang | default: "es" -%}
+{%- assign c = site.data.proyecto.contacto -%}
+{%- assign TC = site.data.textos[L].contacto_pagina -%}
+<link rel="stylesheet" href="{{ '/assets/vendor/leaflet/leaflet.css' | relative_url }}">
+
+<div class="contacto">
+  <div class="contacto-texto">
+    <p>{{ TC.intro }}</p>
+    {% if c.email != "" %}
+    <p><a class="boton" href="mailto:{{ c.email }}?subject={{ TC.asunto | uri_escape }}">{{ TC.escribenos }}</a></p>
+    <p>{{ TC.correo }}: <a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
+    {% endif %}
+
+    <address class="contacto-direccion">
+      <span class="contacto-etiqueta">{{ TC.donde }}</span>
+      <strong>{{ c.lugar[L] }}</strong>
+      {{ c.calle }}<br>{{ c.cp_ciudad }}
+    </address>
+    <p><a class="boton boton-secundario" href="{{ c.google_maps }}" target="_blank" rel="noopener">{{ TC.abrir_maps }} ↗</a></p>
+  </div>
+
+  <div class="contacto-mapa" id="contacto-mapa" role="img" aria-label="{{ TC.mapa_aria }}"></div>
+</div>
+
+<script src="{{ '/assets/vendor/leaflet/leaflet.js' | relative_url }}"></script>
+<script>
+  (function () {
+    if (!window.L) return;
+    var pos = [{{ c.lat }}, {{ c.lon }}];
+    var m = L.map('contacto-mapa', { scrollWheelZoom: false, zoomControl: true }).setView(pos, 16);
+    m.on('click focus', function () { m.scrollWheelZoom.enable(); });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
+    L.marker(pos, { title: {{ c.lugar[L] | jsonify }}, icon: L.divIcon({ className: 'mapa-punto', iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -14],
+      html: '<span class="mapa-punto-disco"></span>' }) })
+      .addTo(m)
+      .bindPopup('<div class="bocadillo-simple"><strong>ETSA · ' + {{ c.calle | jsonify }} + '</strong><small>' + {{ c.cp_ciudad | jsonify }} +
+        '</small><span><a href="{{ c.google_maps }}" target="_blank" rel="noopener">{{ TC.abrir_maps }} ↗</a></span></div>',
+        { className: 'mapa-bocadillo mapa-bocadillo-simple' })
+      .openPopup();
+  })();
+</script>

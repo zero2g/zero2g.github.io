@@ -5,12 +5,4 @@ permalink: /en/contact/
 title: Contact us
 etiqueta: Contact
 ---
-{% assign c = site.data.proyecto.contacto %}
-
-<p>If you found the EMERGIA project interesting, wish to explore potential collaborations, or would like to receive more detailed information about our research, we invite you to reach out.</p>
-
-{% if c.email != "" %}
-<p><a class="boton" href="mailto:{{ c.email }}?subject=EMERGIA%20project">Write to us</a></p>
-<p>Email: <a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
-{% endif %}
-{% if c.direccion != "" %}<p>{{ c.direccion }}</p>{% endif %}
+{% include contacto.html %}

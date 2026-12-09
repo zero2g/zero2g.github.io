@@ -21,7 +21,16 @@ periodo:
 contacto:
   # PENDIENTE: confirmar con la investigadora principal qué correo se publica.
   email: "bzapico@us.es"
-  direccion: ""   # PENDIENTE (p. ej. ETSA, Av. Reina Mercedes 2, 41012 Sevilla)
+  # Dirección (pie de página y página de contacto)
+  direccion: "Escuela Técnica Superior de Arquitectura · Avda. Reina Mercedes, 2 · 41012 Sevilla"
+  lugar:
+    es: "Escuela Técnica Superior de Arquitectura (ETSA) · Universidad de Sevilla"
+    en: "School of Architecture (ETSA) · University of Seville"
+  calle: "Avda. Reina Mercedes, 2"
+  cp_ciudad: "41012 Sevilla"
+  lat: 37.36257
+  lon: -5.98712
+  google_maps: "https://www.google.com/maps/search/?api=1&query=Escuela+T%C3%A9cnica+Superior+de+Arquitectura%2C+Avda.+Reina+Mercedes+2%2C+41012+Sevilla"
 
 # PENDIENTE: textos y logos obligatorios de financiación.
 # Cuando los tengamos, se rellenan aquí y aparecen solos en el pie de página.

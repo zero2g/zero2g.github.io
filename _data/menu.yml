@@ -16,9 +16,6 @@ es:
     url: /mapa/
   - titulo: Quiénes somos
     url: /sobre-nosotros/
-    sub:
-      - { titulo: Equipo, url: /equipo/ }
-      - { titulo: Colaboradores, url: /colaboradores/ }
   - titulo: Contacto
     url: /contacto/
 
@@ -37,8 +34,5 @@ en:
     url: /en/map/
   - titulo: About us
     url: /en/about-us/
-    sub:
-      - { titulo: Team, url: /en/team/ }
-      - { titulo: Collaborators, url: /en/collaborators/ }
   - titulo: Contact
     url: /en/contact/

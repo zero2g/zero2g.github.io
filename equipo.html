@@ -1,23 +1,10 @@
 ---
-lang: es
-ref: equipo
+layout: null
 permalink: /equipo/
-title: Equipo
-etiqueta: Quiénes somos
-entradilla: Liderazgo académico y talento emergente trabajando juntos sobre la vulnerabilidad sísmica de la vivienda social andaluza.
+sitemap: false
 ---
-{% assign equipo = site.personas | where: "group", "equipo" | sort: "order" %}
-
-<h2>Equipo de investigación</h2>
-
-<div class="mosaico">
-{% for per in equipo %}{% if per.team == "lead" %}{% include tarjeta-persona.html persona=per lang=page.lang %}{% endif %}{% endfor %}
-</div>
-
-<h2>Equipo de apoyo</h2>
-
-<div class="mosaico">
-{% for per in equipo %}{% if per.team != "lead" %}{% include tarjeta-persona.html persona=per lang=page.lang %}{% endif %}{% endfor %}
-</div>
-
-<script src="{{ '/assets/js/mosaico.js' | relative_url }}"></script>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>zero2g</title>
+<meta http-equiv="refresh" content="0; url={{ '/sobre-nosotros/#equipo-investigacion' | relative_url }}">
+<link rel="canonical" href="{{ '/sobre-nosotros/#equipo-investigacion' | absolute_url }}"><meta name="robots" content="noindex"></head>
+<body><a href="{{ '/sobre-nosotros/#equipo-investigacion' | relative_url }}">{{ '/sobre-nosotros/#equipo-investigacion' | relative_url }}</a></body></html>
