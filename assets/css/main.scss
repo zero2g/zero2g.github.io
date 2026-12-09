@@ -3,6 +3,12 @@
 ---
 @import "variables";
 
+// ---------- Tipografías (archivos en assets/fonts, descargados al publicar)
+@font-face { font-family: "Tiny5"; font-weight: 400; font-display: swap; src: url("../fonts/tiny5-400.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url("../fonts/space-grotesk-700.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 400; font-display: swap; src: url("../fonts/montserrat-400.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; font-display: swap; src: url("../fonts/montserrat-600.woff2") format("woff2"); }
+
 // ---------- Base
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: $texto-base; }
@@ -12,9 +18,9 @@ body {
 }
 img { max-width: 100%; height: auto; }
 a { color: $color-acento; }
-h1, h2, h3 { font-family: $fuente-titulos; font-weight: 500; line-height: 1.2; }
-h2 { font-size: 1.6rem; margin: 2.4em 0 .6em; }
-h3 { font-size: 1.2rem; margin: 1.6em 0 .4em; }
+h1, h2, h3 { font-family: $fuente-titulos; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; }
+h2 { font-size: 2rem; margin: 2.2em 0 .6em; }
+h3 { font-size: 1.5rem; margin: 1.6em 0 .4em; }
 .envoltura { max-width: $ancho-max; margin: 0 auto; padding: 0 $espacio; }
 .texto > p, .texto > ul, .texto > h2, .texto > h3 { max-width: $ancho-texto; }
 .saltar { position: absolute; left: -999px; }
@@ -23,9 +29,9 @@ h3 { font-size: 1.2rem; margin: 1.6em 0 .4em; }
 .etiqueta { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: $color-acento; margin: 0 0 .6em; }
 .entradilla { font-size: 1.15rem; color: $color-texto-suave; max-width: $ancho-texto; }
 .boton {
-  display: inline-block; background: $color-acento; color: #fff; text-decoration: none;
+  display: inline-block; background: $color-destacado; color: #000; text-decoration: none; font-weight: 600;
   padding: .6em 1.3em; border-radius: $radio; font-size: .9rem; letter-spacing: .03em;
-  &:hover { filter: brightness(1.1); }
+  &:hover { background: $azul; color: #fff; }
 }
 .aviso { color: $color-texto-suave; font-style: italic; }
 
@@ -33,7 +39,7 @@ h3 { font-size: 1.2rem; margin: 1.6em 0 .4em; }
 .barra { border-bottom: 1px solid $color-linea; background: $color-fondo; position: sticky; top: 0; z-index: 5; }
 .barra-in { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
 .marca { text-decoration: none; color: $color-texto; display: flex; gap: .6em; align-items: baseline;
-  strong { font-family: "Times New Roman", Times, serif; font-size: 1.6rem; font-weight: 400; letter-spacing: -.01em; }
+  strong { font-family: $fuente-marca; font-size: 1.9rem; font-weight: 400; letter-spacing: 0; line-height: 1; }
   span { font-size: .75rem; color: $color-texto-suave; letter-spacing: .08em; }
 }
 .menu-boton { display: none; background: none; border: 1px solid $color-linea; border-radius: $radio; padding: .4em .9em; font: inherit; }
@@ -67,16 +73,18 @@ h3 { font-size: 1.2rem; margin: 1.6em 0 .4em; }
 }
 
 // ---------- Portada y cabeceras de página
-.hero { background: $color-fondo-alt; padding: 5em 0 4em;
-  h1 { font-size: clamp(2rem, 4vw, 3.2rem); max-width: 22ch; margin: 0 0 .4em; }
+.hero { background: $azul-claro; padding: 5em 0 4em;
+  h1 { font-size: clamp(2rem, 4vw, 2.5rem); max-width: 24ch; margin: 0 0 .4em; color: $azul; }
+  .etiqueta { color: $azul; }
+  .entradilla { color: $color-texto; }
 }
 .cabecera-pagina { background: $color-fondo-alt; padding: 3.5em 0 2.5em; margin-bottom: 1em;
-  h1 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin: 0 0 .3em; }
+  h1 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin: 0 0 .3em; }
 }
 .bloque-enlaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: $espacio; margin: 3em auto 4em;
   a { display: block; padding: 1.4em; border: 1px solid $color-linea; border-radius: $radio; text-decoration: none; color: $color-texto;
     &:hover { border-color: $color-acento; }
-    strong { display: block; font-family: $fuente-titulos; font-size: 1.2rem; font-weight: 500; margin-bottom: .3em; }
+    strong { display: block; font-family: $fuente-titulos; font-size: 1.25rem; font-weight: 700; margin-bottom: .3em; }
     span { color: $color-texto-suave; font-size: .9rem; }
   }
 }
@@ -89,7 +97,7 @@ h3 { font-size: 1.2rem; margin: 1.6em 0 .4em; }
 }
 .fase-num { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: $color-acento; }
 figure.ancha { margin: 2em 0; }
-.llamada { background: $color-fondo-alt; border-left: 4px solid $color-acento; padding: 1.4em 1.8em; margin: 3em 0; max-width: $ancho-texto;
+.llamada { background: $color-fondo-alt; border-left: 4px solid $color-destacado; padding: 1.4em 1.8em; margin: 3em 0; max-width: $ancho-texto;
   h3 { margin-top: 0; }
 }
 
@@ -121,7 +129,7 @@ figure.ancha { margin: 2em 0; }
 }
 
 // ---------- Pie
-.pie { margin-top: 4em; background: $color-texto; color: #d9d6cf; font-size: .85rem; padding: 2.5em 0;
+.pie { margin-top: 4em; background: $azul; color: #dfe0ff; font-size: .85rem; padding: 2.5em 0;
   a { color: #fff; }
 }
 .pie-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2em; }
@@ -201,21 +209,21 @@ html.con-salvapantallas, html.con-salvapantallas body { overflow: hidden; }
 .tarjeta-velo { position: absolute; inset: 0; background: $salva-naranja; mix-blend-mode: multiply; opacity: .85; }   // intensidad del velo naranja
 .tarjeta-iniciales {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font-family: "Times New Roman", Times, serif; font-size: 3rem; color: rgba(#fff, .9);
+  font-family: $fuente-marca; font-size: 3rem; color: rgba(#fff, .9);
 }
 .tarjeta-nombre {
   position: absolute; left: 0; right: 0; bottom: 0;
   background: linear-gradient(transparent, rgba(0, 0, 0, .35)); color: #fff;
   padding: 2.5em .8em .7em;
-  h3 { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 1.05rem; font-weight: 400; line-height: 1.15; }
+  h3 { margin: 0; font-family: $fuente-titulos; font-size: 1.05rem; font-weight: 700; line-height: 1.15; }
   p { margin: .2em 0 0; font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
   .tarjeta-afil { text-transform: none; letter-spacing: 0; font-size: .68rem; }
 }
 // Dorso: descripción
 .tarjeta-dorso {
-  transform: rotateY(180deg); background: $salva-naranja; color: #fff;
+  transform: rotateY(180deg); background: $azul; color: #fff;
   padding: .9em .9em .8em; display: flex; flex-direction: column;
-  h3 { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 1rem; font-weight: 400; line-height: 1.15; }
+  h3 { margin: 0; font-family: $fuente-titulos; font-size: 1rem; font-weight: 700; line-height: 1.15; }
   .tarjeta-rol { margin: .25em 0 .6em; font-size: .6rem; letter-spacing: .05em; text-transform: uppercase; opacity: .85; }
 }
 .tarjeta-bio {
@@ -223,5 +231,5 @@ html.con-salvapantallas, html.con-salvapantallas body { overflow: hidden; }
   p { margin: 0; font-size: .7rem; line-height: 1.45; }
   scrollbar-width: thin; scrollbar-color: rgba(#fff, .5) transparent;
 }
-.pie-grupo { font-family: "Times New Roman", Times, serif; font-size: 1.3rem; font-weight: 400; }
+.pie-grupo { font-family: $fuente-marca; font-size: 1.6rem; font-weight: 400; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .tarjeta-giro { transition: none; } }

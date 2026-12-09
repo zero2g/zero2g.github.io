@@ -1,23 +1,32 @@
 // ==================================================================
 // VARIABLES DE DISEÑO
-// Casi todos los cambios estéticos se hacen aquí: colores, tipografías,
-// tamaños y espaciados. Cambia un valor, guarda y la web entera se adapta.
+// Paleta y tipografías de la guía de estilo de zero2g (Figma «Crash Course»).
+// Casi todos los cambios estéticos se hacen aquí: cambia un valor y la web
+// entera se adapta.
 // ==================================================================
 
-// Colores
-$color-texto:        #1d1f22;
-$color-texto-suave:  #5b6168;
-$color-fondo:        #ffffff;
-$color-fondo-alt:    #f4f2ee;
-$color-acento:       #a3262a;   // rojo provisional (sismo / US)
-$color-linea:        #e2dfd8;
+// Paleta zero2g
+$naranja:      #ff7502;
+$azul:         #1900ab;
+$azul-claro:   #6cb0ff;
+$gris-fondo:   #f8f8f8;
 
-// Tipografías (fuentes del sistema: no se cargan de Google, sin problemas de RGPD)
-$fuente-texto:   -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-$fuente-titulos: Georgia, "Times New Roman", serif;
+// Colores de uso
+$color-texto:        #111111;
+$color-texto-suave:  #4a4a55;
+$color-fondo:        $gris-fondo;
+$color-fondo-alt:    #ffffff;
+$color-acento:       $azul;       // enlaces, etiquetas y detalles
+$color-destacado:    $naranja;    // botones y superficies llamativas
+$color-linea:        #e3e3e8;
 
-// Tamaños
-$texto-base:     17px;
+// Tipografías (se descargan al publicar y se sirven desde la propia web, sin Google Fonts)
+$fuente-marca:   "Tiny5", "Courier New", monospace;                    // logotipo «zero2g»
+$fuente-titulos: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;  // títulos (Bold)
+$fuente-texto:   "Montserrat", "Helvetica Neue", Arial, sans-serif;     // texto (Regular)
+
+// Tamaños (guía: H1 40 px, H2 32 px, H3 24 px, texto 16 px)
+$texto-base:     16px;
 $ancho-max:      1120px;
 $ancho-texto:    72ch;
 $radio:          6px;
@@ -25,6 +34,6 @@ $espacio:        24px;
 
 // Salvapantallas de entrada (portada)
 $salva-blanco:   #ffffff;
-$salva-naranja:  #f36a1d;   // naranja del centro
-$salva-medio:    #f9a868;   // tono intermedio
-$salva-sombra:   #d9480f;   // color de la trama de puntos
+$salva-naranja:  $naranja;  // naranja del centro
+$salva-medio:    #ffaa63;   // tono intermedio
+$salva-sombra:   #d95f00;   // color de la trama de puntos
