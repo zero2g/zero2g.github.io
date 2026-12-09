@@ -88,13 +88,3 @@ The EMERGIA project, which officially began on January 1, 2023, and will conclud
 At present, the research team is actively expanding the Geographic Information System (GIS) databases and macroseismic vulnerability assessments to larger metropolitan areas such as Seville, Cádiz, and Málaga, utilizing newly developed Python-based automation tools. Simultaneously, researchers are conducting advanced non-linear numerical simulations on more than 15 representative buildings across the region. In the coming months, the project aims to complete the application and validation of these macroseismic methods across all selected municipalities.
 
 Leading up to the project's conclusion in late 2026, final efforts will focus on validating regional models against detailed numerical analyses, finalizing the technical catalog of sustainable seismic and energy rehabilitation solutions, and continuing comprehensive academic training and dissemination initiatives.
-
-<figure class="ancha">
-  <img src="https://institucional.us.es/emc2100255/wp-content/uploads/2026/08/linea-de-tiempo.jpg" alt="Timeline of the EMERGIA project" loading="lazy">
-</figure>
-
-## Our research team
-
-The success of the EMERGIA project is driven by a multidisciplinary network of dedicated researchers, international experts, and emerging academic talent. We combine academic leadership with specialized technical knowledge to address the seismic vulnerability of social housing and promote sustainable urban regeneration.
-
-<p><a class="boton" href="{{ '/en/team/' | relative_url }}">Meet the team</a></p>
