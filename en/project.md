@@ -9,7 +9,7 @@ entradilla: Seismic vulnerability assessment and integrated rehabilitation of An
 <div class="carrusel" data-carrusel markdown="1" aria-roledescription="carousel" aria-label="Project sections">
 <div class="carrusel-pista" tabindex="0" markdown="1">
 
-<article class="diapo" aria-roledescription="slide" aria-label="1 / 11" markdown="1">
+<article class="diapo" aria-roledescription="slide" aria-label="1 / 6" markdown="1">
 <p class="diapo-num">01</p>
 
 ## Background and context
@@ -18,7 +18,7 @@ The EMERGIA project focuses on the extensive social housing stock constructed in
 
 </article>
 
-<article class="diapo" aria-roledescription="slide" aria-label="2 / 11" markdown="1">
+<article class="diapo" aria-roledescription="slide" aria-label="2 / 6" markdown="1">
 <p class="diapo-num">02</p>
 
 ## Motivation
@@ -33,7 +33,7 @@ Addressing this risk is not only a matter of public safety but also of sustainab
 
 </article>
 
-<article class="diapo" aria-roledescription="slide" aria-label="3 / 11" markdown="1">
+<article class="diapo" aria-roledescription="slide" aria-label="3 / 6" markdown="1">
 <p class="diapo-num">03</p>
 
 ## Goals
@@ -46,7 +46,7 @@ Finally, the project seeks to validate these regional models through advanced 3D
 
 </article>
 
-<article class="diapo" aria-roledescription="slide" aria-label="4 / 11" markdown="1">
+<article class="diapo" aria-roledescription="slide" aria-label="4 / 6" markdown="1">
 <p class="diapo-num">04</p>
 
 ## Methodology
@@ -55,62 +55,82 @@ The EMERGIA project employs a multi-scale methodology that bridges urban analysi
 
 </article>
 
-<article class="diapo diapo-fase" aria-roledescription="slide" aria-label="5 / 11" markdown="1">
-<p class="diapo-num">05 · Phase 1</p>
+<article class="diapo diapo-con-fases" aria-roledescription="slide" aria-label="5 / 6" markdown="1">
+<p class="diapo-num">05</p>
 
-## State of the art and methodological approach
+## Phases
+
+The project unfolds in six successive phases, from the desk study to the parametric modeling of the buildings.
+
+<div class="carrusel carrusel-fases" data-carrusel markdown="1" aria-roledescription="carousel" aria-label="Phases">
+<div class="carrusel-pista" tabindex="0" markdown="1">
+
+<article class="diapo diapo-fase" aria-roledescription="slide" aria-label="1 / 6" markdown="1">
+<p class="diapo-num">Phase 1</p>
+
+### State of the art and methodological approach
 
 The project initiated with an exhaustive desk study focused on Andalusian social housing constructed between the 1950s and 1970s, aiming to define the methodological framework and identify representative typologies. This stage involved reviewing previous institutional research, such as the RE-HABITAR project, which highlighted a critical gap regarding seismic behavior in prior obsolescence studies. The research team also established a network of collaborations with geological institutes to incorporate local seismic hazard data and evaluated complementary assessment methods, ranging from macroseismic approaches like Risk-UE to detailed numerical modeling strategies.
 
 </article>
 
-<article class="diapo diapo-fase" aria-roledescription="slide" aria-label="6 / 11" markdown="1">
-<p class="diapo-num">06 · Phase 2</p>
+<article class="diapo diapo-fase" aria-roledescription="slide" aria-label="2 / 6" markdown="1">
+<p class="diapo-num">Phase 2</p>
 
-## Document retrieval and digitization
+### Document retrieval and digitization
 
 A systematic effort was undertaken to locate and digitize original technical documentation for the selected residential developments across Andalusia. This process required extensive archival research across multiple administrative levels, involving municipal, provincial, and national archives in provinces like Huelva, Seville, Cádiz, Granada, and Málaga. The retrieval of original blueprints, technical specifications, and structural calculations provided an invaluable database for geometric analysis and numerical model validation, utilizing Huelva as the initial pilot city to optimize data extraction and archiving protocols.
 
 </article>
 
-<article class="diapo diapo-fase" aria-roledescription="slide" aria-label="7 / 11" markdown="1">
-<p class="diapo-num">07 · Phase 3</p>
+<article class="diapo diapo-fase" aria-roledescription="slide" aria-label="3 / 6" markdown="1">
+<p class="diapo-num">Phase 3</p>
 
-## Geographic Information Systems (GIS) development
+### Geographic Information Systems (GIS) development
 
 Utilizing the recovered documentation, a comprehensive Geographic Information System (GIS) was developed to organize, visualize, and cross-reference urban data. This tool integrates open cadastral information, detailed architectural project geometry, local microzonation data, and visual field inspections to build highly structured exposure databases. To ensure scalability across the region, Python-based automation was implemented, allowing the methodology tested in pilot cities like Huelva and Ayamonte to be efficiently replicated in larger metropolitan areas.
 
 </article>
 
-<article class="diapo diapo-fase" aria-roledescription="slide" aria-label="8 / 11" markdown="1">
-<p class="diapo-num">08 · Phase 4</p>
+<article class="diapo diapo-fase" aria-roledescription="slide" aria-label="4 / 6" markdown="1">
+<p class="diapo-num">Phase 4</p>
 
-## Adaptation of macroseismic methods
+### Adaptation of macroseismic methods
 
 To evaluate seismic vulnerability without immediately resorting to complex numerical models, a specific macroseismic index was formulated based on the European Risk-UE method. This approach was carefully adapted to the Andalusian context, adjusting evaluation parameters and introducing specific modifiers to account for common local deficiencies, such as short columns, potential structural collisions, and a complete lack of original seismic design. Validated in collaboration with the University of Genoa and automated via Python scripts, this method allows for rapid and systematic vulnerability assessments across entire neighborhoods.
 
 </article>
 
-<article class="diapo diapo-fase" aria-roledescription="slide" aria-label="9 / 11" markdown="1">
-<p class="diapo-num">09 · Phase 5</p>
+<article class="diapo diapo-fase" aria-roledescription="slide" aria-label="5 / 6" markdown="1">
+<p class="diapo-num">Phase 5</p>
 
-## Typological characterization
+### Typological characterization
 
 A deep typological characterization of the housing stock was conducted to classify the predominant structural and volumetric configurations present in these social neighborhoods. The analysis distinguished two main groups: older compact buildings with load-bearing brick masonry walls, and later linear or H-shaped blocks utilizing reinforced concrete frames. This phase identified critical seismic weaknesses systematically repeated across the region, including soft stories, asymmetric stiffness, shared foundations, and severe vertical or horizontal geometric irregularities.
 
 </article>
 
-<article class="diapo diapo-fase" aria-roledescription="slide" aria-label="10 / 11" markdown="1">
-<p class="diapo-num">10 · Phase 6</p>
+<article class="diapo diapo-fase" aria-roledescription="slide" aria-label="6 / 6" markdown="1">
+<p class="diapo-num">Phase 6</p>
 
-## Parametric modeling
+### Parametric modeling
 
 Based on the typological study, the team developed 3D parametric models of representative social housing buildings using Rhinoceros and its generative design plugin, Grasshopper. By controlling key geometric and structural parameters—such as floor heights, span lengths, column dimensions, and volumetric disposition—this strategy transformed diverse building typologies into a logical structure of highly adaptable base models. These parametric models are easily exportable to advanced structural calculation software, enabling widespread sensitivity studies and systematic comparisons.
 
 </article>
 
-<article class="diapo" aria-roledescription="slide" aria-label="11 / 11" markdown="1">
-<p class="diapo-num">11</p>
+</div>
+<div class="carrusel-controles">
+  <button type="button" class="carrusel-flecha" data-anterior aria-label="Previous phase">←</button>
+  <span class="carrusel-contador" aria-live="polite"></span>
+  <button type="button" class="carrusel-flecha" data-siguiente aria-label="Next phase">→</button>
+</div>
+</div>
+
+</article>
+
+<article class="diapo" aria-roledescription="slide" aria-label="6 / 6" markdown="1">
+<p class="diapo-num">06</p>
 
 ## Chronology
 

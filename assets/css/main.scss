@@ -290,13 +290,16 @@ html.con-salvapantallas, html.con-salvapantallas body { overflow: hidden; }
   }
   .tarjeta-dorso {
     background: $naranja; color: #000;
-    h3 { font-size: .9rem; }
-    .tarjeta-rol { opacity: .8; text-transform: none; letter-spacing: 0; font-size: .68rem; }
+    // Título y autores recortados para que el resumen y el botón siempre quepan
+    h3 { font-size: .85rem; flex: none; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .tarjeta-rol { flex: none; opacity: .8; text-transform: none; letter-spacing: 0; font-size: .66rem;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   }
-  .tarjeta-bio { scrollbar-color: rgba(#000, .35) transparent; }
+  .tarjeta-bio { min-height: 2.5em; scrollbar-color: rgba(#000, .35) transparent; }
+  .tarjeta-doi { flex: none; }
 }
 .tarjeta-doi {
-  align-self: flex-start; margin-top: .6em; padding: .3em .9em; border: 2px solid #000; border-radius: 999px;
+  align-self: flex-start; margin-top: .5em; padding: .25em .85em; border: 2px solid #000; border-radius: 999px;
   color: #000; text-decoration: none; font-family: $fuente-titulos; font-weight: 700; font-size: .75rem; background: #fff;
   &:hover { background: $azul; color: #fff; border-color: $azul; }
 }
@@ -445,16 +448,18 @@ html.con-visor, html.con-visor body { overflow: hidden; }
   &::-webkit-scrollbar { display: none; }
   &:focus-visible { outline: 3px solid $azul; outline-offset: 2px; border-radius: 18px; }
 }
+// Tarjetas principales: altura contenida; si el texto es largo, se desplaza dentro
 .diapo {
   flex: 0 0 min(88%, 720px); scroll-snap-align: start; box-sizing: border-box;
-  background: $color-fondo-alt; border: 2px solid $azul; border-radius: 18px; padding: 1.6em 1.8em;
+  height: clamp(320px, 52vh, 420px); overflow-y: auto;
+  background: $color-fondo-alt; border: 2px solid $azul; border-radius: 18px; padding: 1.2em 1.5em;
   box-shadow: 4px 4px 0 $azul; opacity: .55; transition: opacity .3s ease;
+  scrollbar-width: thin; scrollbar-color: rgba($azul, .35) transparent;
   &.activa { opacity: 1; }
-  h2 { margin: .1em 0 .6em; color: $azul; font-size: 1.6rem; }
-  p { max-width: none; }
+  h2 { margin: .1em 0 .5em; color: $azul; font-size: 1.35rem; }
+  p { max-width: none; font-size: .95rem; line-height: 1.55; margin: 0 0 .7em; }
 }
-.diapo-fase { background: $azul-claro; }
-.diapo-num { margin: 0; font-family: $fuente-titulos; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: $azul; }
+.diapo-num { margin: 0; font-family: $fuente-titulos; font-weight: 700; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: $azul; }
 .carrusel-controles { display: flex; align-items: center; justify-content: center; gap: 1.2em; margin-top: .6em; }
 .carrusel-flecha {
   width: 52px; height: 52px; border-radius: 50%; border: 2px solid $color-texto; background: $naranja; color: #000;
@@ -468,6 +473,29 @@ html.con-visor, html.con-visor body { overflow: hidden; }
   button { width: 10px; height: 10px; border-radius: 50%; border: 2px solid $azul; background: transparent; padding: 0; cursor: pointer; }
   button.activo { background: $azul; }
 }
+
+// Tarjeta «Fases»: contiene su propio carrusel, más pequeño y en azul
+.diapo-con-fases { overflow-y: hidden; display: flex; flex-direction: column;
+  > p:not(.diapo-num) { font-size: .9rem; margin-bottom: .4em; }
+}
+.carrusel-fases { margin: .2em 0 0; flex: 1; min-height: 0; display: flex; flex-direction: column;
+  > .carrusel-pista { gap: 14px; padding: 4px 4px 8px; margin: 0 -4px; flex: 1; min-height: 0; }
+  .diapo-fase {
+    flex: 0 0 min(78%, 400px); height: auto; max-height: 100%; overflow-y: auto;
+    background: $azul-claro; border: 2px solid $azul; border-radius: 14px; padding: .8em 1em;
+    box-shadow: 3px 3px 0 $azul; opacity: .6;
+    &.activa { opacity: 1; }
+    h3 { margin: .1em 0 .4em; color: $azul; font-size: 1.05rem; }
+    p { font-size: .82rem; line-height: 1.5; margin: 0 0 .5em; }
+    .diapo-num { font-size: .68rem; }
+  }
+  > .carrusel-controles { margin-top: .3em; gap: .8em; }
+  .carrusel-flecha { width: 36px; height: 36px; font-size: 1rem; background: $azul-claro; border-color: $azul; color: $azul; box-shadow: 2px 2px 0 $azul;
+    &:hover:not(:disabled) { box-shadow: 3px 3px 0 $azul; }
+  }
+  .carrusel-contador { font-size: .85rem; min-width: 3.5em; }
+}
+@media (max-width: 600px) { .diapo { height: clamp(360px, 70vh, 520px); } }
 @media (prefers-reduced-motion: reduce) { .carrusel-pista { scroll-behavior: auto; } .diapo { transition: none; } }
 
 // ---------- Quiénes somos (página única)
