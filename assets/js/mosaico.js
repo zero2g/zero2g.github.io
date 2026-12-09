@@ -10,7 +10,11 @@
     if (!abierta) t.classList.add('girada');
   }
   document.querySelectorAll('.tarjeta').forEach(function (t) {
-    if (tactil) t.addEventListener('click', function () { girar(t); });
+    if (tactil) t.addEventListener('click', function (e) {
+      if (e.target.closest('a') && t.classList.contains('girada')) return; // deja abrir el enlace (DOI)
+      if (e.target.closest('a')) e.preventDefault();
+      girar(t);
+    });
     t.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); girar(t); }
     });

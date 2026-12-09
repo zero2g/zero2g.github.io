@@ -277,3 +277,26 @@ html.con-salvapantallas, html.con-salvapantallas body { overflow: hidden; }
   .logo-b { color: $azul; opacity: .9; mix-blend-mode: normal; }
 }
 .salvapantallas:hover .logo-grande, .salvapantallas:focus-visible .logo-grande { --k: 7; }
+
+// ---------- Mosaico de publicaciones: colores invertidos (velo azul delante, naranja detrás)
+.mosaico-pub { grid-template-columns: repeat(auto-fill, minmax(190px, 220px)); }
+.tarjeta-pub {
+  aspect-ratio: 3 / 4;
+  .tarjeta-frente { background: #dfe8ff; }   // sin portada: queda azul con el velo
+  .tarjeta-velo { background: $azul; opacity: .8; }
+  .tarjeta-nombre {
+    background: linear-gradient(transparent, rgba(0, 0, 0, .45));
+    h3 { font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  }
+  .tarjeta-dorso {
+    background: $naranja; color: #000;
+    h3 { font-size: .9rem; }
+    .tarjeta-rol { opacity: .8; text-transform: none; letter-spacing: 0; font-size: .68rem; }
+  }
+  .tarjeta-bio { scrollbar-color: rgba(#000, .35) transparent; }
+}
+.tarjeta-doi {
+  align-self: flex-start; margin-top: .6em; padding: .3em .9em; border: 2px solid #000; border-radius: 999px;
+  color: #000; text-decoration: none; font-family: $fuente-titulos; font-weight: 700; font-size: .75rem; background: #fff;
+  &:hover { background: $azul; color: #fff; border-color: $azul; }
+}
