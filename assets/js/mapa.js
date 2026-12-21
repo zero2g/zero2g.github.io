@@ -2,8 +2,7 @@
    Mapa interactivo de España (zero2g)
    - Puntos de las ciudades con base de datos y bocadillo con foto y descripción.
    - Lista de ciudades a la izquierda.
-   - Visor de capas al estilo QGIS: capas del geopackage de cada ciudad,
-     convertidas a GeoJSON al publicar (assets/capas/<id>/capas.json).
+   - Al abrir una ciudad se lanza el visor de capas (assets/js/visor.js).
    Mejoras respecto al mapa de referencia (KKAA):
    - Los grupos con número se recalculan en cada zoom y desaparecen al separarse.
    - Zona de clic de 44 px en cada punto, aunque el punto se vea pequeño.
@@ -17,7 +16,6 @@
   if (!D || !window.L) return;
   var T = D.t;
   var base = D.base || '';
-  var COLORES = ['#ff7502', '#1900ab', '#6cb0ff', '#2a9d8f', '#c1121f', '#7b2cbf', '#6a994e'];
   var completas = D.ciudades.filter(function (c) { return c.estado === 'completa'; });
   var porId = {};
   D.ciudades.forEach(function (c) { porId[c.id] = c; });
@@ -160,167 +158,18 @@
     });
   });
 
-  /* ---------------- Visor de capas (estilo QGIS) ---------------- */
-  var visor = document.getElementById('visor');
-  var vMapa = null, vCapas = [], vFondo = null, ultimoFoco = null;
-  var FONDOS = {
-    gris: fondoGris,
-    osm: function () {
-      return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
-    },
-    ign: function () {
-      return L.tileLayer('https://www.ign.es/wmts/ign-base?request=GetTile&service=WMTS&version=1.0.0&layer=IGNBaseTodo&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}',
-        { maxZoom: 20, attribution: '&copy; <a href="https://www.ign.es">Instituto Geográfico Nacional</a>' });
-    },
-    pnoa: function () {
-      return L.tileLayer('https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&version=1.0.0&layer=OI.OrthoimageCoverage&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}',
-        { maxZoom: 20, attribution: 'PNOA &copy; <a href="https://www.ign.es">Instituto Geográfico Nacional</a>' });
-    },
-    ninguno: function () { return null; }
-  };
-
-  function ponerFondo(clave) {
-    if (vFondo) { vMapa.removeLayer(vFondo); vFondo = null; }
-    vFondo = FONDOS[clave]();
-    if (vFondo) vFondo.addTo(vMapa); // los mosaicos van siempre debajo de las capas vectoriales
-  }
-  document.getElementById('visor-fondo').addEventListener('change', function () { ponerFondo(this.value); });
-
-  function tablaAtributos(props) {
-    var claves = Object.keys(props || {}).filter(function (k) { return k.charAt(0) !== '_'; });
-    if (!claves.length) return '<em>' + esc(T.sin_atributos) + '</em>';
-    return '<table class="visor-tabla">' + claves.map(function (k) {
-      return '<tr><th>' + esc(k) + '</th><td>' + esc(props[k]) + '</td></tr>';
-    }).join('') + '</table>';
-  }
-
-  // Estilo de una capa: color único, o por categorías si la capa trae «_estilo»
-  function estiloCapa(def, i) {
-    var color = def.color || COLORES[i % COLORES.length];
-    return function (f) {
-      var c = color;
-      if (def.categorias && f.properties) {
-        var v = f.properties[def.categorias.campo];
-        c = def.categorias.colores[v] || color;
-      }
-      return { color: c, weight: def.contorno ? 2.5 : 1, fillColor: c, fillOpacity: def.contorno ? 0 : 0.55, opacity: 0.9,
-        dashArray: def.contorno ? '6 4' : null };
-    };
-  }
-
-  function anadirCapa(def, datos, i) {
-    var estilo = estiloCapa(def, i);
-    var capa = L.geoJSON(datos, {
-      style: estilo,
-      pointToLayer: function (f, ll) {
-        var s = estilo(f);
-        return L.circleMarker(ll, { radius: 6, color: '#fff', weight: 1.5, fillColor: s.fillColor, fillOpacity: 0.95 });
-      },
-      onEachFeature: function (f, l) { l.bindPopup(tablaAtributos(f.properties), { className: 'visor-identificar', maxWidth: 320 }); }
-    }).addTo(vMapa);
-    var n = (datos.features || []).length;
-    vCapas.push({ def: def, capa: capa });
-    pintarFilaCapa(def, capa, n, estilo, i);
-    return capa;
-  }
-
-  function pintarFilaCapa(def, capa, n, estilo, i) {
-    var lista = document.getElementById('visor-lista-capas');
-    var li = document.createElement('li');
-    var color = def.color || COLORES[i % COLORES.length];
-    var leyenda = '';
-    if (def.categorias) {
-      leyenda = '<ul class="visor-leyenda">' + Object.keys(def.categorias.colores).map(function (k) {
-        return '<li><span class="muestra" style="background:' + def.categorias.colores[k] + '"></span>' + esc(k) + '</li>';
-      }).join('') + '</ul>';
-    }
-    var muestra = def.contorno
-      ? '<span class="muestra muestra-contorno" style="border-color:' + color + '"></span>'
-      : '<span class="muestra" style="background:' + (def.categorias ? 'linear-gradient(90deg,' + Object.values(def.categorias.colores).join(',') + ')' : color) + '"></span>';
-    li.innerHTML = '<label><input type="checkbox" checked> ' + muestra + '<span class="capa-nombre">' + esc(def.nombre) + '</span>' +
-      '<small>' + n + ' ' + esc(T.entidades) + '</small></label>' +
-      '<button type="button" class="capa-zoom" title="' + esc(T.zoom_capa) + '" aria-label="' + esc(T.zoom_capa) + ': ' + esc(def.nombre) + '">⌖</button>' + leyenda;
-    li.querySelector('input').addEventListener('change', function () {
-      if (this.checked) capa.addTo(vMapa); else vMapa.removeLayer(capa);
-    });
-    li.querySelector('.capa-zoom').addEventListener('click', function () {
-      var b = capa.getBounds(); if (b.isValid()) vMapa.flyToBounds(b, { padding: [30, 30], duration: 0.6 });
-    });
-    lista.insertBefore(li, lista.firstChild); // como en QGIS: la última capa añadida arriba
-  }
-
-  // Capas de demostración (datos ficticios) mientras no exista el geopackage
-  function capasDemo(c) {
+  /* ---------------- Visor de capas (assets/js/visor.js) ---------------- */
+  // Capa de demostración (datos ficticios) mientras la ciudad no tenga geopackage
+  function capaDemo(c) {
     var dLat = 0.0022, dLon = 0.0028, filas = 5, cols = 6, feats = [];
     var niveles = ['Baja', 'Media', 'Alta', 'Muy alta'];
     var lat0 = c.lat - dLat * filas / 2, lon0 = c.lon - dLon * cols / 2;
     for (var f = 0; f < filas; f++) for (var k = 0; k < cols; k++) {
       var la = lat0 + f * dLat, lo = lon0 + k * dLon, m = 0.00025;
-      var nivel = niveles[(f * 7 + k * 3 + c.id.length) % 4];
-      feats.push({ type: 'Feature', properties: { manzana: 'M-' + (f * cols + k + 1), vulnerabilidad: nivel, datos: 'ficticios' },
+      feats.push({ type: 'Feature', properties: { manzana: 'M-' + (f * cols + k + 1), vulnerabilidad: niveles[(f * 7 + k * 3 + c.id.length) % 4], datos: 'ficticios' },
         geometry: { type: 'Polygon', coordinates: [[[lo + m, la + m], [lo + dLon - m, la + m], [lo + dLon - m, la + dLat - m], [lo + m, la + dLat - m], [lo + m, la + m]]] } });
     }
-    var contorno = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { ambito: c.nombre, datos: 'ficticios' },
-      geometry: { type: 'Polygon', coordinates: [[[lon0, lat0], [lon0 + cols * dLon, lat0], [lon0 + cols * dLon, lat0 + filas * dLat], [lon0, lat0 + filas * dLat], [lon0, lat0]]] } }] };
-    anadirCapa({ nombre: T.demo_contorno, contorno: true, color: '#1900ab' }, contorno, 0);
-    anadirCapa({ nombre: T.demo_capa, categorias: { campo: 'vulnerabilidad',
-      colores: { 'Baja': '#6cb0ff', 'Media': '#ffd166', 'Alta': '#ff7502', 'Muy alta': '#c1121f' } } },
-      { type: 'FeatureCollection', features: feats }, 1);
+    return { type: 'FeatureCollection', features: feats };
   }
-
-  function abrirVisor(c) {
-    if (!c) return;
-    ultimoFoco = document.activeElement;
-    visor.hidden = false;
-    document.documentElement.classList.add('con-visor');
-    document.getElementById('visor-titulo').textContent = c.nombre;
-    var lista = document.getElementById('visor-lista-capas'); lista.innerHTML = '';
-    var aviso = document.getElementById('visor-aviso'); aviso.hidden = true;
-    var descargar = document.getElementById('visor-descargar');
-    descargar.removeAttribute('href'); descargar.classList.add('desactivado');
-    descargar.textContent = T.gpkg_pendiente;
-
-    if (!vMapa) {
-      vMapa = L.map('visor-mapa', { zoomControl: true, maxZoom: 20 });
-      L.control.scale({ imperial: false }).addTo(vMapa);
-      var estado = document.getElementById('visor-estado');
-      vMapa.on('mousemove', function (e) {
-        estado.textContent = 'Lat ' + e.latlng.lat.toFixed(5) + '  ·  Lon ' + e.latlng.lng.toFixed(5) + '  ·  Zoom ' + vMapa.getZoom();
-      });
-    }
-    vCapas.forEach(function (x) { vMapa.removeLayer(x.capa); }); vCapas = [];
-    vMapa.setView([c.lat, c.lon], c.zoom || 14);
-    ponerFondo(document.getElementById('visor-fondo').value);
-    setTimeout(function () { vMapa.invalidateSize(); }, 50);
-    document.getElementById('visor-cerrar').focus();
-
-    var ruta = base + '/assets/capas/' + c.id + '/';
-    fetch(ruta + 'capas.json', { cache: 'no-cache' })
-      .then(function (r) { if (!r.ok) throw new Error('sin geopackage'); return r.json(); })
-      .then(function (manifiesto) {
-        descargar.href = base + '/assets/gpkg/' + c.id + '.gpkg';
-        descargar.classList.remove('desactivado');
-        descargar.textContent = T.descargar;
-        var todas = L.latLngBounds([]);
-        return manifiesto.capas.reduce(function (p, def, i) {
-          return p.then(function () {
-            return fetch(ruta + def.archivo).then(function (r) { return r.json(); })
-              .then(function (g) { var capa = anadirCapa(def, g, i); var b = capa.getBounds(); if (b.isValid()) todas.extend(b); });
-          });
-        }, Promise.resolve()).then(function () { if (todas.isValid()) vMapa.fitBounds(todas, { padding: [20, 20] }); });
-      })
-      .catch(function () {
-        aviso.textContent = T.demo_aviso; aviso.hidden = false;
-        capasDemo(c);
-      });
-  }
-
-  function cerrarVisor() {
-    visor.hidden = true;
-    document.documentElement.classList.remove('con-visor');
-    if (ultimoFoco) ultimoFoco.focus();
-  }
-  document.getElementById('visor-cerrar').addEventListener('click', cerrarVisor);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !visor.hidden) cerrarVisor(); });
+  function abrirVisor(c) { if (window.ZERO2G_VISOR) window.ZERO2G_VISOR.abrir(c, capaDemo); }
 })();
