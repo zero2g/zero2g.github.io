@@ -500,9 +500,12 @@ html.con-visor, html.con-visor body { overflow: hidden; }
   b { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: .3em; }
 }
 .v-viv { margin: .5em 0 0; }
-.v-mods { margin-top: 1.1em; border: 1px dashed $color-linea; border-radius: 8px; padding: .5em .6em;
-  .v-nota { margin: .4em 0; }
+.v-mods { margin-top: 1.1em; border: 1px dashed $azul-claro; border-radius: 8px; padding: .1em .6em .5em; background: rgba($azul-claro, .08);
+  .v-nota { margin: .2em 0 .4em; }
 }
+.v-mod { display: inline-block; font-variant-numeric: tabular-nums; font-size: .75rem; padding: 0 .4em; border-radius: 4px; background: $gris-fondo; margin-left: .2em; }
+.v-mod-cero { color: $color-texto-suave; }
+.v-campo { font-family: monospace; font-size: .68rem; color: $color-texto-suave; margin-left: .3em; }
 .v-sube { color: #c0392b; font-weight: 600; }
 .v-baja { color: #2e7d55; font-weight: 600; }
 .visor-estado { font-size: .72rem; padding: .3em 1em; background: #fff; border-top: 1px solid $color-linea; color: $color-texto-suave; min-height: 1.8em; }

@@ -47,6 +47,8 @@
     var lista = CFG.temas.filter(function (t) { return tieneCampo(props, t.campo); }).map(function (t) {
       return t.auto ? temaAuto(t.campo, t) : t;
     });
+    // Un tema por modificador (valores numéricos), en su propio grupo
+    CFG.modificadores.forEach(function (m) { if (m[0] in props) { var t = temaMod(m[0], m[1]); if (t) lista.push(t); } });
     if (lista.length) return lista;
     // Capa sin los campos del método: un tema por cada campo útil, generado solo
     return Object.keys(props).filter(function (k) { return k.charAt(0) !== '_' && k !== 'fid'; })
@@ -81,6 +83,25 @@
     });
     clases.push([Infinity, '> ' + nf(cortes[cortes.length - 1] != null ? cortes[cortes.length - 1] : orden[0], 2), rampa[4]]);
     return { id: 'auto-' + campo, grupo: 'otros', campo: campo, tipo: 'num', t: campo, nota: '', clases: clases };
+  }
+
+  // Tema de un modificador: una clase por valor, verde si baja el índice, gris si es 0, rojo si lo sube
+  function temaMod(campo, nombre) {
+    var vals = {};
+    feats.forEach(function (f) { var v = f.properties[campo]; if (typeof v === 'number') vals[v] = 1; });
+    var lista = Object.keys(vals).map(Number).sort(function (a, b) { return a - b; });
+    if (!lista.length) return null;
+    var max = Math.max.apply(null, lista.map(Math.abs)) || 1;
+    var verde = function (k) { return ['#a8d5ba', '#5fae84', '#2e7d55'][Math.min(2, Math.round(k * 2))]; };
+    var rojo = function (k) { return ['#f6b08f', '#e2673f', '#b5121b'][Math.min(2, Math.round(k * 2))]; };
+    return { id: 'mod-' + campo, grupo: 'modificadores', campo: campo, tipo: 'cat',
+      norm: function (v) { return String(Number(v)); },
+      t: { es: tr(nombre) + ' (' + campo + ')', en: tr(nombre) + ' (' + campo + ')' },
+      nota: { es: T.mod_tema_nota, en: T.mod_tema_nota },
+      clases: lista.map(function (v) {
+        var et = v === 0 ? '0,00' : (v > 0 ? '+' : '−') + nf(Math.abs(v), 2);
+        return [String(v), et, v === 0 ? '#c9ccd1' : v < 0 ? verde(Math.abs(v) / max) : rojo(v / max)];
+      }) };
   }
 
   var campoActual = function (t) { return t.campo.replace('{s}', S.suelo).replace('{i}', S.intensidad); };
@@ -185,7 +206,14 @@
     if (!t) return esc(v);
     var k = t.norm ? t.norm(v) : String(v);
     var c = t.clases.find(function (x) { return String(x[0]) === k; });
-    return c ? '<span class="v-tag" style="background:' + c[2] + '"></span>' + esc(tr(c[1])) : esc(v);
+    return c ? '<span class="v-tag" style="background:' + c[2] + '"></span>' + esc(tr(c[1]).split(' · ')[0]) : esc(v);
+  }
+
+  // Valor numérico de un modificador, con color: rojo si sube el índice, verde si lo baja
+  function valorMod(v) {
+    if (v == null || v === '') return '<span class="v-mod">—</span>';
+    if (v === 0) return '<span class="v-mod v-mod-cero">0,00</span>';
+    return '<span class="v-mod ' + (v > 0 ? 'v-sube' : 'v-baja') + '">' + (v > 0 ? '+' : '−') + nf(Math.abs(v), 2) + '</span>';
   }
 
   // Grados de daño de la EMS-98 (barra apilada de la ficha)
@@ -204,6 +232,8 @@
     var p = f.properties, ref = refCampo ? p[refCampo] : null, h = '';
     var hay = function (k) { return p[k] != null && p[k] !== ''; };
     var filaSi = function (k, et, v) { return k in p ? fila(et, v) : ''; };
+    // Campo descriptivo con el valor de su modificador al lado
+    var conMod = function (mod, v) { return mod in p ? v + ' ' + valorMod(p[mod]) : v; };
     h += '<div class="v-ficha-cab"><h3>' + esc(ref ? T.edificio + ' ' + ref : T.ficha) + '</h3>' +
       '<button type="button" class="v-ficha-x" aria-label="' + esc(T.cerrar) + '">×</button></div>';
     var esRiskUE = 'iv_base' in p || 'dano_medio_d8' in p || 'tipologia_estructural' in p;
@@ -225,23 +255,30 @@
         filaSi('superficie_construida_m2', T.f_superficie_construida, hay('superficie_construida_m2') ? nf(p.superficie_construida_m2) + ' m²' : '—') +
         filaSi('anio_construccion', T.f_anio, p.anio_construccion || '—') +
         filaSi('anio_proyecto', T.f_anio_proy, (p.anio_proyecto || '—') + (hay('fuente_anio_proyecto') ? ' <span class="v-suave">(' + etiquetaDe('fuente_anio_proyecto', p.fuente_anio_proyecto) + ')</span>' : '')) +
-        filaSi('normativa_sismica', T.f_normativa, etiquetaDe('normativa_sismica', p.normativa_sismica)) +
+        filaSi('normativa_sismica', T.f_normativa, conMod('mod_normativa', etiquetaDe('normativa_sismica', p.normativa_sismica))) +
         filaSi('estado_conservacion', T.f_estado, etiquetaDe('estado_conservacion', p.estado_conservacion)) +
         '</table><h4>' + esc(T.forma_agregado) + '</h4><table>' +
         filaSi('tipo_huella', T.f_forma, etiquetaDe('tipo_huella', p.tipo_huella)) +
-        filaSi('posicion_agregado', T.f_posicion, etiquetaDe('posicion_agregado', p.posicion_agregado)) +
-        filaSi('zonas_altura', T.f_zonas, nf(p.zonas_altura)) +
-        filaSi('compacidad_planta', T.f_compacidad, nf(p.compacidad_planta, 2)) +
-        filaSi('planta_blanda', T.f_blanda, etiquetaDe('planta_blanda', p.planta_blanda)) +
-        filaSi('pilar_corto', T.f_pilar, etiquetaDe('pilar_corto', p.pilar_corto)) +
-        filaSi('pendiente_terreno', T.f_pendiente, etiquetaDe('pendiente_terreno', p.pendiente_terreno)) +
-        filaSi('forjados_desfasados', T.f_forjados, etiquetaDe('forjados_desfasados', p.forjados_desfasados)) +
+        filaSi('posicion_agregado', T.f_posicion, conMod('mod_posicion_agregado', etiquetaDe('posicion_agregado', p.posicion_agregado))) +
+        filaSi('zonas_altura', T.f_zonas, conMod('mod_zonas_altura', nf(p.zonas_altura))) +
+        filaSi('compacidad_planta', T.f_compacidad, conMod('mod_irregularidad_planta', nf(p.compacidad_planta, 2))) +
+        filaSi('planta_blanda', T.f_blanda, conMod('mod_planta_blanda', etiquetaDe('planta_blanda', p.planta_blanda))) +
+        filaSi('pilar_corto', T.f_pilar, conMod('mod_pilar_corto', etiquetaDe('pilar_corto', p.pilar_corto))) +
+        filaSi('pendiente_terreno', T.f_pendiente, conMod('mod_pendiente', etiquetaDe('pendiente_terreno', p.pendiente_terreno))) +
+        filaSi('forjados_desfasados', T.f_forjados, conMod('mod_forjados_desfasados', etiquetaDe('forjados_desfasados', p.forjados_desfasados))) +
         '</table>';
       // Resultados del algoritmo
       h += '<h4>' + esc(T.vulnerabilidad) + '</h4><table>' +
         filaSi('iv_base', T.iv_base, nf(p.iv_base, 3)) +
         filaSi('iv_suelo_c', T.iv_suelo + ' C', nf(p.iv_suelo_c, 3)) +
         filaSi('iv_suelo_d', T.iv_suelo + ' D', nf(p.iv_suelo_d, 3)) + '</table>';
+      // Modificadores numéricos: sección propia, a la vista, separada de los campos descriptivos
+      var mods = CFG.modificadores.filter(function (m) { return m[0] in p; });
+      if (mods.length) {
+        h += '<div class="v-mods"><h4>' + esc(T.modificadores) + '</h4><p class="v-nota">' + esc(T.modificadores_nota) + '</p><table>' + mods.map(function (m) {
+          return fila(tr(m[1]), valorMod(p[m[0]]) + ' <span class="v-campo">' + esc(m[0]) + '</span>');
+        }).join('') + '</table></div>';
+      }
       var esc4 = [['c', '7'], ['c', '8'], ['d', '7'], ['d', '8']].filter(function (e) { return ('dano_medio_' + e[0] + e[1]) in p; });
       if (esc4.length) {
         var nombreEsc = function (e) { return T.suelo + ' ' + e[0].toUpperCase() + ' · ' + (e[1] === '7' ? 'VII' : 'VIII'); };
@@ -257,15 +294,6 @@
           h += '<p class="v-suave v-viv">' + esc(T.viv_esperadas) + ': ' + nf(p['viv_utilizables_' + sel], 1) + ' ' + esc(T.utilizables) + ' · ' +
             nf(p['viv_inhabitables_' + sel], 1) + ' ' + esc(T.inhabitables_l) + ' · ' + nf(p['viv_colapso_' + sel], 2) + ' ' + esc(T.en_colapso) + '</p>';
         }
-      }
-      // Modificadores numéricos, aparte de los campos descriptivos
-      var mods = CFG.modificadores.filter(function (m) { return m[0] in p; });
-      if (mods.length) {
-        h += '<details class="v-mods"><summary>' + esc(T.modificadores) + '</summary><p class="v-nota">' + esc(T.modificadores_nota) + '</p><table>' + mods.map(function (m) {
-          var v = p[m[0]];
-          var txt = v == null ? '—' : v === 0 ? '0' : '<span class="' + (v > 0 ? 'v-sube' : 'v-baja') + '">' + (v > 0 ? '+' : '−') + nf(Math.abs(v), 2) + '</span>';
-          return fila(tr(m[1]) + ' (' + m[0] + ')', txt);
-        }).join('') + '</table></details>';
       }
     }
     // Todos los atributos

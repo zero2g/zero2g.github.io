@@ -192,7 +192,8 @@
   var GRUPOS = {
     riesgo: x('Vulnerabilidad y daño', 'Vulnerability and damage'),
     edificio: x('Edificio', 'Building'),
-    agregado: x('Forma y agregado', 'Shape and aggregate')
+    agregado: x('Forma y agregado', 'Shape and aggregate'),
+    modificadores: x('Modificadores del índice (valores numéricos)', 'Index modifiers (numerical values)')
   };
 
   // Etiquetas de valores de campos que solo salen en la ficha
