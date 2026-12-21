@@ -389,7 +389,7 @@ html.con-salvapantallas, html.con-salvapantallas body { overflow: hidden; }
   span { font-size: .78rem; }
 }
 
-// ---------- Visor de capas (estilo QGIS)
+// ---------- Visor de capas de cada ciudad (assets/js/visor.js)
 html.con-visor, html.con-visor body { overflow: hidden; }
 .visor {
   position: fixed; inset: 0; z-index: 1500; background: $color-fondo; display: grid;
@@ -400,44 +400,107 @@ html.con-visor, html.con-visor body { overflow: hidden; }
   display: flex; align-items: center; gap: 1em; padding: .7em 1em; background: $azul; color: #fff;
   h2 { margin: 0 auto 0 0; font-size: 1.3rem; color: #fff; }
 }
-.visor-fondo { font-size: .8rem; display: flex; align-items: center; gap: .5em;
-  select { font: inherit; border-radius: 999px; border: 2px solid #fff; padding: .3em .7em; background: $azul; color: #fff; }
-}
 .visor-boton {
   display: inline-block; padding: .4em 1em; border-radius: 999px; border: 2px solid #000; background: $naranja; color: #000;
   font-family: $fuente-titulos; font-weight: 700; font-size: .85rem; text-decoration: none; cursor: pointer;
   &.desactivado { background: transparent; border-color: rgba(#fff, .5); color: rgba(#fff, .7); pointer-events: none; }
 }
 .visor-cerrar { background: #fff; border-color: #fff; color: $azul; padding: .35em .75em; }
-.visor-cuerpo { display: grid; grid-template-columns: 290px 1fr; min-height: 0; }
-.visor-capas {
-  border-right: 2px solid $azul; background: #fff; overflow-y: auto; padding: .8em;
-  h3 { margin: 0 0 .5em; font-size: 1rem; color: $azul; }
-  > ul { list-style: none; margin: 0; padding: 0; }
-  > ul > li { position: relative; border-bottom: 1px solid $color-linea; padding: .5em 2em .5em .2em; font-size: .85rem; }
-  label { display: flex; flex-wrap: wrap; align-items: center; gap: .45em; cursor: pointer; }
-  small { width: 100%; padding-left: 2.6em; font-size: .68rem; color: $color-texto-suave; }
+.visor-cuerpo { display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: 0; }
+
+// Panel lateral
+.visor-panel {
+  border-right: 2px solid $azul; background: #fff; overflow-y: auto; padding: 1em 1em 2em;
+  display: flex; flex-direction: column; gap: 1.4em; font-size: .9rem;
+  h3 { margin: 0 0 .5em; font-size: .95rem; color: $azul; }
+  section > * + * { margin-top: .5em; }
+  select, input[type=search] {
+    font: inherit; width: 100%; min-height: 40px; padding: .3em .6em; border: 1px solid $color-linea; border-radius: 8px; background: #fff; color: $color-texto;
+  }
+  button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid $naranja; outline-offset: 2px; }
 }
-.capa-nombre { font-weight: 600; flex: 1; }
-.muestra { display: inline-block; width: 16px; height: 12px; border-radius: 2px; border: 1px solid rgba(0, 0, 0, .25); }
-.muestra-contorno { background: transparent; border: 2px dashed; }
-.capa-zoom { position: absolute; right: .2em; top: .4em; border: 0; background: none; color: $azul; font-size: 1.1rem; cursor: pointer; }
-.visor-leyenda { list-style: none; margin: .3em 0 0 2.6em; padding: 0; font-size: .72rem;
-  li { display: flex; align-items: center; gap: .4em; margin: .15em 0; }
+.v-sub { margin: 0; font-size: .8rem; color: $color-texto-suave; }
+.v-nota { margin: 0; font-size: .75rem; line-height: 1.45; color: $color-texto-suave; }
+.v-lbl { margin: .7em 0 .3em; font-size: .75rem; color: $color-texto-suave; display: block; }
+.v-suave { color: $color-texto-suave; font-size: .85em; }
+.v-seg {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .4em;
+  button {
+    font: inherit; font-size: .85rem; line-height: 1.25; min-height: 42px; text-align: left; padding: .35em .7em; cursor: pointer;
+    border: 1px solid $color-linea; border-radius: 8px; background: transparent; color: $color-texto;
+    small { display: block; font-size: .7rem; color: $color-texto-suave; }
+    &[aria-pressed=true] { background: $azul; border-color: $azul; color: #fff; box-shadow: inset 3px 0 0 $naranja; small { color: rgba(#fff, .8); } }
+  }
 }
-.visor-aviso { font-size: .75rem; background: #fff4e6; border: 1px solid $naranja; border-radius: 8px; padding: .6em .7em; margin: 0 0 .8em; }
-.visor-mapa { min-height: 0; height: 100%; position: relative; z-index: 0; }
-.visor-estado { font-size: .72rem; padding: .3em 1em; background: #fff; border-top: 1px solid $color-linea; color: $color-texto-suave; min-height: 1.8em; }
-.visor-identificar .leaflet-popup-content { margin: .6em .8em; }
-.visor-tabla { border-collapse: collapse; font-size: .75rem;
-  th { text-align: left; padding: .2em .6em .2em 0; color: $azul; vertical-align: top; }
-  td { padding: .2em 0; }
+.v-leyenda-cab { display: flex; align-items: baseline; gap: .5em; justify-content: space-between;
+  h3 { margin: 0; }
+  button { font: inherit; font-size: .72rem; border: 0; background: none; color: $azul; text-decoration: underline; cursor: pointer; padding: 0; white-space: nowrap; }
+}
+.v-leyenda { display: flex; flex-direction: column; gap: 2px;
+  &.mono { opacity: .45; pointer-events: none; }
+}
+.v-fila {
+  display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; column-gap: .55em; align-items: center; text-align: left;
+  font: inherit; font-size: .8rem; padding: .35em .4em; border: 1px solid transparent; border-radius: 6px; background: none; color: $color-texto; cursor: pointer;
+  &:hover { background: $gris-fondo; }
+  &[aria-pressed=true] { border-color: $azul; background: rgba($azul-claro, .18); }
+  &.apagada { opacity: .5; }
+  .v-cnt { font-size: .7rem; color: $color-texto-suave; white-space: nowrap; }
+  .v-barra { grid-column: 2 / 4; height: 3px; background: $color-linea; border-radius: 2px; margin-top: 3px; overflow: hidden;
+    i { display: block; height: 100%; }
+  }
+}
+.v-muestra { width: 16px; height: 12px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, .2); }
+.v-chk { display: flex; align-items: center; gap: .5em; cursor: pointer; font-size: .85rem;
+  input { width: 18px; height: 18px; accent-color: $azul; flex: none; }
+  > span:first-of-type { flex: 1; }
+}
+.v-punto { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .3); flex: none; }
+.v-opacidad { display: grid; grid-template-columns: 1fr auto; gap: .6em; align-items: center;
+  input { accent-color: $azul; }
+  output { font-size: .75rem; color: $color-texto-suave; min-width: 3.5em; text-align: right; }
+}
+.v-buscar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4em;
+  button { font-family: $fuente-titulos; font-weight: 700; border: 2px solid $azul; background: $azul; color: #fff; border-radius: 8px; padding: 0 1em; cursor: pointer; }
+}
+.visor-aviso { font-size: .75rem; background: #fff4e6; border: 1px solid $naranja; border-radius: 8px; padding: .6em .7em; margin: 0; }
+
+// Mapa y ficha
+.visor-mapa { position: relative; min-height: 0; height: 100%; }
+.visor-mapa-lienzo, .visor-mapa-lienzo.maplibregl-map { position: absolute; inset: 0; width: 100%; height: 100%; background: #eef0f3; }  // maplibregl-map pone position: relative
+.visor-ficha {
+  position: absolute; top: 12px; right: 12px; bottom: 12px; width: min(380px, calc(100% - 24px)); overflow-y: auto; z-index: 2;
+  background: #fff; border: 2px solid $azul; border-radius: 14px; box-shadow: 4px 4px 0 $azul; padding: .9em 1em 1.2em; font-size: .8rem;
+  &[hidden] { display: none; }
+  h4 { margin: 1.1em 0 .4em; font-size: .85rem; color: $azul; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: .25em 0; vertical-align: top; text-align: left; }
+  th { font-weight: 400; color: $color-texto-suave; padding-right: .8em; width: 48%; }
   tr + tr { border-top: 1px solid $color-linea; }
+  details { margin-top: 1em; }
+  summary { cursor: pointer; color: $azul; font-weight: 600; }
+  .v-todos { font-size: .72rem; word-break: break-word; }
 }
+.v-ficha-cab { display: flex; align-items: flex-start; gap: .5em;
+  h3 { margin: 0; flex: 1; font-size: 1rem; color: $azul; word-break: break-all; }
+}
+.v-ficha-x { border: 0; background: none; font-size: 1.4rem; line-height: 1; cursor: pointer; color: $color-texto; padding: 0 .2em; }
+.v-ficha-sub { margin: .2em 0 0; color: $color-texto-suave; }
+.v-ficha-cat { display: inline-block; margin-top: .4em; color: $azul; }
+.v-ficha-foto { display: block; width: 100%; max-height: 220px; object-fit: cover; border-radius: 8px; margin-top: .6em; background: $gris-fondo; }
+.v-tag { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .4em; vertical-align: baseline; }
+.v-esc { th, td { text-align: right; width: auto; padding-right: 0; padding-left: .4em; }
+  tr > :first-child { text-align: left; padding-left: 0; }
+  tr.activa { background: rgba($azul-claro, .2); font-weight: 600; }
+}
+.v-sube { color: #c0392b; font-weight: 600; }
+.v-baja { color: #2e7d55; font-weight: 600; }
+.visor-estado { font-size: .72rem; padding: .3em 1em; background: #fff; border-top: 1px solid $color-linea; color: $color-texto-suave; min-height: 1.8em; }
 @media (max-width: 760px) {
-  .visor-cuerpo { grid-template-columns: 1fr; grid-template-rows: 40% 60%; }
-  .visor-capas { border-right: 0; border-bottom: 2px solid $azul; }
-  .visor-fondo { display: none; }
+  .visor-cuerpo { grid-template-columns: 1fr; grid-template-rows: 45% 55%; }
+  .visor-panel { border-right: 0; border-bottom: 2px solid $azul; order: 2; }
+  .visor-mapa { order: 1; }
+  .visor-ficha { top: auto; height: 70%; }
 }
 
 // ---------- Carrusel de tarjetas (página Proyecto)

@@ -1,11 +1,12 @@
 {%- comment -%}
   Mapa interactivo de España (página Mapa / Map).
-  Datos de las ciudades: _data/ciudades.yml · Lógica: assets/js/mapa.js · Estilos: assets/css/main.scss
+  Datos de las ciudades: _data/ciudades.yml · Lógica: assets/js/mapa.js (mapa de España) y assets/js/visor.js + visor-temas.js (visor de cada ciudad) · Estilos: assets/css/main.scss
 {%- endcomment -%}
 {%- assign L = page.lang | default: "es" -%}
 {%- assign TM = site.data.textos[L].mapa -%}
 {%- assign ciudades = site.data.ciudades -%}
 <link rel="stylesheet" href="{{ '/assets/vendor/leaflet/leaflet.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/vendor/maplibre/maplibre-gl.css' | relative_url }}">
 
 <section class="mapa-app" aria-label="{{ page.title }}">
   <aside class="mapa-lista">
@@ -31,25 +32,75 @@
 <div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-labelledby="visor-titulo">
   <header class="visor-barra">
     <h2 id="visor-titulo"></h2>
-    <label class="visor-fondo">{{ TM.fondo }}
-      <select id="visor-fondo">
-        <option value="gris">Esri · gris</option>
-        <option value="osm">OpenStreetMap</option>
-        <option value="ign">IGN · mapa base</option>
-        <option value="pnoa">PNOA · ortofoto</option>
-        <option value="ninguno">—</option>
-      </select>
-    </label>
     <a class="visor-boton" id="visor-descargar" download>{{ TM.descargar }}</a>
     <button type="button" class="visor-boton visor-cerrar" id="visor-cerrar" aria-label="{{ TM.cerrar }}">✕</button>
   </header>
   <div class="visor-cuerpo">
-    <aside class="visor-capas">
-      <h3>{{ TM.capas }}</h3>
-      <p class="visor-aviso" id="visor-aviso" hidden></p>
-      <ul id="visor-lista-capas"></ul>
+    <aside class="visor-panel">
+      <p class="v-sub" id="v-sub"></p>
+      <p class="visor-aviso" id="v-aviso" hidden></p>
+
+      <section>
+        <h3>{{ TM.que_se_muestra }}</h3>
+        <select id="v-tema" aria-label="{{ TM.que_se_muestra }}"></select>
+        <div id="v-suelo-caja" hidden>
+          <p class="v-lbl">{{ TM.tipo_suelo }}</p>
+          <div class="v-seg" id="v-suelo">
+            <button type="button" data-v="c" aria-pressed="false">{{ TM.suelo }} C<small>{{ TM.suelo_c }}</small></button>
+            <button type="button" data-v="d" aria-pressed="true">{{ TM.suelo }} D<small>{{ TM.suelo_d }}</small></button>
+          </div>
+        </div>
+        <div id="v-intensidad-caja" hidden>
+          <p class="v-lbl">{{ TM.intensidad }}</p>
+          <div class="v-seg" id="v-intensidad">
+            <button type="button" data-v="7" aria-pressed="false">I = VII<small>EMS-98</small></button>
+            <button type="button" data-v="8" aria-pressed="true">I = VIII<small>EMS-98</small></button>
+          </div>
+        </div>
+        <p class="v-nota" id="v-nota"></p>
+      </section>
+
+      <section>
+        <div class="v-leyenda-cab"><h3 id="v-leyenda-t">{{ TM.clases }}</h3><button type="button" id="v-quitar" hidden>{{ TM.quitar_resaltado }}</button></div>
+        <div class="v-leyenda" id="v-leyenda"></div>
+        <p class="v-nota">{{ TM.leyenda_ayuda }}</p>
+      </section>
+
+      <section>
+        <h3>{{ TM.capa_edificios }}</h3>
+        <label class="v-chk"><input type="checkbox" id="v-mostrar" checked><span>{{ TM.mostrar_edificios }}</span></label>
+        <div class="v-opacidad"><input type="range" id="v-opacidad" min="0" max="100" step="5" value="85" aria-label="{{ TM.opacidad }}"><output id="v-opacidad-txt" for="v-opacidad">85 %</output></div>
+        <label class="v-chk"><input type="checkbox" id="v-mono"><span>{{ TM.un_color }}</span></label>
+        <div id="v-mono-caja" hidden><label class="v-lbl">{{ TM.color }} <input type="color" id="v-mono-color" value="#7d838c"></label></div>
+        <label class="v-chk"><input type="checkbox" id="v-3d"><span>{{ TM.vista_3d }} <span class="v-suave">({{ TM.vista_3d_nota }})</span></span></label>
+      </section>
+
+      <section id="v-extras-caja" hidden>
+        <h3>{{ TM.otras_capas }}</h3>
+        <div id="v-extras"></div>
+      </section>
+
+      <section id="v-buscar-caja" hidden>
+        <h3>{{ TM.buscar_ref }}</h3>
+        <form class="v-buscar" id="v-buscar"><input type="search" id="v-q" placeholder="{{ TM.buscar_ejemplo }}" aria-label="{{ TM.buscar_ref }}" autocomplete="off"><button>{{ TM.ir }}</button></form>
+        <p class="v-nota" id="v-q-msg" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h3>{{ TM.fondo }}</h3>
+        <select id="visor-fondo" aria-label="{{ TM.fondo }}">
+          <option value="claro">OpenFreeMap · {{ TM.fondo_claro }}</option>
+          <option value="osm">OpenStreetMap</option>
+          <option value="ign">IGN · {{ TM.fondo_ign }}</option>
+          <option value="pnoa">PNOA · {{ TM.fondo_pnoa }}</option>
+          <option value="ninguno">{{ TM.fondo_ninguno }}</option>
+        </select>
+      </section>
     </aside>
-    <div class="visor-mapa" id="visor-mapa"></div>
+    <div class="visor-mapa">
+      <div class="visor-mapa-lienzo" id="visor-mapa-lienzo"></div>
+      <div class="visor-ficha" id="visor-ficha" hidden></div>
+    </div>
   </div>
   <footer class="visor-estado" id="visor-estado"></footer>
 </div>
@@ -71,4 +122,7 @@
   };
 </script>
 <script src="{{ '/assets/vendor/leaflet/leaflet.js' | relative_url }}"></script>
+<script src="{{ '/assets/vendor/maplibre/maplibre-gl.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/visor-temas.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/visor.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/mapa.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
