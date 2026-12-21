@@ -178,59 +178,94 @@
   /* ---------------- Ficha del edificio ---------------- */
   var fila = function (et, v) { return '<tr><th>' + esc(et) + '</th><td>' + v + '</td></tr>'; };
   function etiquetaDe(campo, v) {
+    if (v == null || v === '') return '—';
+    var val = CFG.valores[campo];
+    if (val) { var e = val[String(v).trim().toUpperCase()]; return e ? esc(tr(e)) : esc(v); }
     var t = CFG.temas.find(function (x) { return x.campo === campo; });
-    if (!t || v == null || v === '') return v == null || v === '' ? '—' : esc(v);
+    if (!t) return esc(v);
     var k = t.norm ? t.norm(v) : String(v);
     var c = t.clases.find(function (x) { return String(x[0]) === k; });
     return c ? '<span class="v-tag" style="background:' + c[2] + '"></span>' + esc(tr(c[1])) : esc(v);
   }
 
+  // Grados de daño de la EMS-98 (barra apilada de la ficha)
+  var GRADOS = [['D0', '#2e9e6a'], ['D1', '#a7c957'], ['D2', '#f2c14e'], ['D3', '#f08c3a'], ['D4', '#d03b2e'], ['D5', '#7a0c1e']];
+  function barraDano(p, esc4) {
+    var cel = GRADOS.map(function (g, k) {
+      var v = p['prob_d' + k + '_' + esc4];
+      return v == null ? '' : '<i style="width:' + (v * 100) + '%;background:' + g[1] + '" title="' + g[0] + ' · ' + pct(v, 1) + '"></i>';
+    }).join('');
+    if (!cel) return '';
+    return '<div class="v-dano-barra" role="img" aria-label="' + esc(T.prob_grados) + '">' + cel + '</div><div class="v-dano-ley">' +
+      GRADOS.map(function (g, k) { var v = p['prob_d' + k + '_' + esc4]; return v == null ? '' : '<span><b style="background:' + g[1] + '"></b>' + g[0] + ' ' + pct(v, 0) + '</span>'; }).join('') + '</div>';
+  }
+
   function ficha(f) {
     var p = f.properties, ref = refCampo ? p[refCampo] : null, h = '';
+    var hay = function (k) { return p[k] != null && p[k] !== ''; };
+    var filaSi = function (k, et, v) { return k in p ? fila(et, v) : ''; };
     h += '<div class="v-ficha-cab"><h3>' + esc(ref ? T.edificio + ' ' + ref : T.ficha) + '</h3>' +
       '<button type="button" class="v-ficha-x" aria-label="' + esc(T.cerrar) + '">×</button></div>';
-    var esRiskUE = 'vi_typological' in p || 'mean_damage_d8' in p || 'structural_type' in p;
+    var esRiskUE = 'iv_base' in p || 'dano_medio_d8' in p || 'tipologia_estructural' in p;
     if (esRiskUE) {
-      if (p.housing_development) h += '<p class="v-ficha-sub">' + esc(T.barriada) + ': ' + esc(p.housing_development) + '</p>';
+      if (hay('barriada')) h += '<p class="v-ficha-sub">' + esc(T.barriada) + ': ' + esc(p.barriada) + '</p>';
       if (ref && /^[0-9A-Z]{14}/.test(ref)) {
         h += '<a class="v-ficha-cat" href="https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=' +
           encodeURIComponent(ref.slice(0, 7)) + '&rc2=' + encodeURIComponent(ref.slice(7, 14)) + '" target="_blank" rel="noopener">' + esc(T.ver_catastro) + ' ↗</a>' +
           '<img class="v-ficha-foto" alt="' + esc(T.foto_fachada) + '" loading="lazy" onerror="this.remove()" src="https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=' + encodeURIComponent(ref.slice(0, 14)) + '">';
       }
+      // Campos descriptivos
       h += '<h4>' + esc(T.caracteristicas) + '</h4><table>' +
-        fila(T.f_tipologia, etiquetaDe('structural_type', p.structural_type)) +
-        fila(T.f_plantas, nf(p.storeys) + (p.lidar_height_m ? ' <span class="v-suave">(' + T.f_lidar + ' ' + nf(p.lidar_height_m, 1) + ' m)</span>' : '')) +
-        fila(T.f_viviendas, nf(p.dwellings)) +
-        fila(T.f_anio, p.construction_year || '—') +
-        fila(T.f_anio_proy, (p.design_year || '—') + (p.design_year_source && /ESTIMADO/i.test(p.design_year_source) ? ' <span class="v-suave">(' + T.estimado + ')</span>' : '')) +
-        fila(T.f_normativa, etiquetaDe('combined_code_period', p.combined_code_period)) +
-        fila(T.f_superficie, p.footprint_area_m2 != null ? nf(p.footprint_area_m2) + ' m²' : '—') +
-        fila(T.f_estado, etiquetaDe('observed_condition', p.observed_condition)) +
-        fila(T.f_posicion, etiquetaDe('aggregate_position', p.aggregate_position)) +
-        fila(T.f_forma, etiquetaDe('plan_shape', p.plan_shape)) +
+        filaSi('tipologia_estructural', T.f_tipologia, etiquetaDe('tipologia_estructural', p.tipologia_estructural) +
+          (hay('fuente_tipologia') ? ' <span class="v-suave">(' + etiquetaDe('fuente_tipologia', p.fuente_tipologia) + ')</span>' : '')) +
+        filaSi('plantas', T.f_plantas, nf(p.plantas) + (hay('clase_altura') ? ' <span class="v-suave">(' + T.f_clase_altura + ' ' + etiquetaDe('clase_altura', p.clase_altura).toLowerCase() + ')</span>' : '')) +
+        filaSi('altura_m', T.f_altura, hay('altura_m') ? nf(p.altura_m, 1) + ' m' : '—') +
+        filaSi('viviendas', T.f_viviendas, nf(p.viviendas)) +
+        filaSi('superficie_planta_m2', T.f_superficie, hay('superficie_planta_m2') ? nf(p.superficie_planta_m2) + ' m²' : '—') +
+        filaSi('superficie_construida_m2', T.f_superficie_construida, hay('superficie_construida_m2') ? nf(p.superficie_construida_m2) + ' m²' : '—') +
+        filaSi('anio_construccion', T.f_anio, p.anio_construccion || '—') +
+        filaSi('anio_proyecto', T.f_anio_proy, (p.anio_proyecto || '—') + (hay('fuente_anio_proyecto') ? ' <span class="v-suave">(' + etiquetaDe('fuente_anio_proyecto', p.fuente_anio_proyecto) + ')</span>' : '')) +
+        filaSi('normativa_sismica', T.f_normativa, etiquetaDe('normativa_sismica', p.normativa_sismica)) +
+        filaSi('estado_conservacion', T.f_estado, etiquetaDe('estado_conservacion', p.estado_conservacion)) +
+        '</table><h4>' + esc(T.forma_agregado) + '</h4><table>' +
+        filaSi('tipo_huella', T.f_forma, etiquetaDe('tipo_huella', p.tipo_huella)) +
+        filaSi('posicion_agregado', T.f_posicion, etiquetaDe('posicion_agregado', p.posicion_agregado)) +
+        filaSi('zonas_altura', T.f_zonas, nf(p.zonas_altura)) +
+        filaSi('compacidad_planta', T.f_compacidad, nf(p.compacidad_planta, 2)) +
+        filaSi('planta_blanda', T.f_blanda, etiquetaDe('planta_blanda', p.planta_blanda)) +
+        filaSi('pilar_corto', T.f_pilar, etiquetaDe('pilar_corto', p.pilar_corto)) +
+        filaSi('pendiente_terreno', T.f_pendiente, etiquetaDe('pendiente_terreno', p.pendiente_terreno)) +
+        filaSi('forjados_desfasados', T.f_forjados, etiquetaDe('forjados_desfasados', p.forjados_desfasados)) +
         '</table>';
-      // Vulnerabilidad
+      // Resultados del algoritmo
       h += '<h4>' + esc(T.vulnerabilidad) + '</h4><table>' +
-        fila(T.iv_base, nf(p.vi_typological, 3)) +
-        fila(T.iv_suelo + ' C', nf(p.vi_total_c, 3)) +
-        fila(T.iv_suelo + ' D', nf(p.vi_total_d, 3)) + '</table>';
-      // Escenarios
-      var esc4 = [['c', '7'], ['c', '8'], ['d', '7'], ['d', '8']].filter(function (e) { return ('mean_damage_' + e[0] + e[1]) in p; });
+        filaSi('iv_base', T.iv_base, nf(p.iv_base, 3)) +
+        filaSi('iv_suelo_c', T.iv_suelo + ' C', nf(p.iv_suelo_c, 3)) +
+        filaSi('iv_suelo_d', T.iv_suelo + ' D', nf(p.iv_suelo_d, 3)) + '</table>';
+      var esc4 = [['c', '7'], ['c', '8'], ['d', '7'], ['d', '8']].filter(function (e) { return ('dano_medio_' + e[0] + e[1]) in p; });
       if (esc4.length) {
+        var nombreEsc = function (e) { return T.suelo + ' ' + e[0].toUpperCase() + ' · ' + (e[1] === '7' ? 'VII' : 'VIII'); };
         h += '<h4>' + esc(T.escenarios) + '</h4><table class="v-esc"><tr><th></th><th>μD</th><th>' + esc(T.p_colapso) + '</th><th>' + esc(T.inhabitables) + '</th></tr>' +
           esc4.map(function (e) {
             var s = e[0] + e[1], act = e[0] === S.suelo && e[1] === S.intensidad;
-            return '<tr' + (act ? ' class="activa"' : '') + '><th>' + T.suelo + ' ' + e[0].toUpperCase() + ' · ' + (e[1] === '7' ? 'VII' : 'VIII') + '</th>' +
-              '<td>' + nf(p['mean_damage_' + s], 2) + '</td><td>' + pct(p['prob_dg5_' + s], 2) + '</td><td>' + nf(p['expected_dw_unusable_' + s], 1) + '</td></tr>';
+            return '<tr' + (act ? ' class="activa"' : '') + '><th>' + nombreEsc(e) + '</th>' +
+              '<td>' + nf(p['dano_medio_' + s], 2) + '</td><td>' + pct(p['prob_d5_' + s], 2) + '</td><td>' + nf(p['viv_inhabitables_' + s], 1) + '</td></tr>';
           }).join('') + '</table>';
+        var sel = S.suelo + S.intensidad;
+        h += '<p class="v-lbl">' + esc(T.prob_grados) + ' · ' + nombreEsc([S.suelo, S.intensidad]) + '</p>' + barraDano(p, sel);
+        if (('viv_utilizables_' + sel) in p) {
+          h += '<p class="v-suave v-viv">' + esc(T.viv_esperadas) + ': ' + nf(p['viv_utilizables_' + sel], 1) + ' ' + esc(T.utilizables) + ' · ' +
+            nf(p['viv_inhabitables_' + sel], 1) + ' ' + esc(T.inhabitables_l) + ' · ' + nf(p['viv_colapso_' + sel], 2) + ' ' + esc(T.en_colapso) + '</p>';
+        }
       }
-      // Modificadores distintos de cero
-      var mods = CFG.modificadores.filter(function (m) { return p[m[0]] != null && p[m[0]] !== 0; });
+      // Modificadores numéricos, aparte de los campos descriptivos
+      var mods = CFG.modificadores.filter(function (m) { return m[0] in p; });
       if (mods.length) {
-        h += '<h4>' + esc(T.modificadores) + '</h4><table>' + mods.map(function (m) {
+        h += '<details class="v-mods"><summary>' + esc(T.modificadores) + '</summary><p class="v-nota">' + esc(T.modificadores_nota) + '</p><table>' + mods.map(function (m) {
           var v = p[m[0]];
-          return fila(tr(m[1]), '<span class="' + (v > 0 ? 'v-sube' : 'v-baja') + '">' + (v > 0 ? '+' : '−') + nf(Math.abs(v), 2) + '</span>');
-        }).join('') + '</table>';
+          var txt = v == null ? '—' : v === 0 ? '0' : '<span class="' + (v > 0 ? 'v-sube' : 'v-baja') + '">' + (v > 0 ? '+' : '−') + nf(Math.abs(v), 2) + '</span>';
+          return fila(tr(m[1]) + ' (' + m[0] + ')', txt);
+        }).join('') + '</table></details>';
       }
     }
     // Todos los atributos
@@ -240,9 +275,12 @@
     var caja = $('visor-ficha');
     caja.innerHTML = h; caja.hidden = false; caja.scrollTop = 0;
     caja.querySelector('.v-ficha-x').onclick = cerrarFicha;
+    fichaAbierta = f;
     if (listo) mapa.getSource('seleccion').setData({ type: 'FeatureCollection', features: [f] });
   }
+  var fichaAbierta = null;
   function cerrarFicha() {
+    fichaAbierta = null;
     $('visor-ficha').hidden = true;
     if (listo && mapa.getSource('seleccion')) mapa.getSource('seleccion').setData(VACIO);
   }
@@ -293,7 +331,7 @@
     });
     mapa.addSource('edificios', { type: 'geojson', data: FC });
     mapa.addSource('seleccion', { type: 'geojson', data: VACIO });
-    var altura = ['coalesce', ['get', 'lidar_height_m'], ['*', ['coalesce', ['get', 'storeys'], 1], 3], 3];
+    var altura = ['coalesce', ['get', 'altura_m'], ['get', 'lidar_height_m'], ['*', ['coalesce', ['get', 'plantas'], ['get', 'storeys'], 1], 3], 3];
     mapa.addLayer({ id: 'ed-2d', type: 'fill', source: 'edificios', paint: { 'fill-color': NA, 'fill-opacity': opacidad() } });
     mapa.addLayer({ id: 'ed-linea', type: 'line', source: 'edificios',
       paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 0.2, 18, 1.2] } });
@@ -357,7 +395,7 @@
       return { nombre: d.nombre, geometria: d.geometria || '', datos: d.datos, color: colores[i % colores.length], on: true };
     });
     var muestra = feats[0] ? feats[0].properties : {};
-    refCampo = ['cadastral_reference', 'cat_reference', 'refcat', 'REFCAT', 'reference', 'ref'].find(function (k) { return k in muestra; }) || null;
+    refCampo = ['ref_catastral', 'cadastral_reference', 'cat_reference', 'refcat', 'REFCAT', 'reference', 'ref'].find(function (k) { return k in muestra; }) || null;
     temas = temasDeLaCapa();
     $('v-sub').textContent = nf(feats.length) + ' ' + T.edificios + ' · ' + T.pulsa_edificio;
     $('v-buscar-caja').hidden = !refCampo;
@@ -423,6 +461,7 @@
       S[id === 'v-suelo' ? 'suelo' : 'intensidad'] = b.getAttribute('data-v');
       this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       pintar();
+      if (fichaAbierta) { var top = $('visor-ficha').scrollTop; ficha(fichaAbierta); $('visor-ficha').scrollTop = top; }
     });
   });
   $('v-leyenda').addEventListener('click', function (e) {
