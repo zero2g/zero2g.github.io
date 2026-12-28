@@ -71,6 +71,10 @@ Las fotos se suben a `assets/img/personas/` (cuadradas, unos 400 × 400 px).
 - **Proyecto**: cada tarjeta del carrusel es un bloque `<article class="diapo">` en `proyecto.md` (y `en/project.md`). Para añadir una, copia un bloque entero y cambia el número, el título y el texto.
 - **Textos de las páginas**: en español, `index.md` (inicio), `proyecto.md`, `resultados.md`, `sobre-nosotros.md`, `contacto.html`; en inglés, los equivalentes dentro de `en/`
 
+## Créditos y licencias
+
+La página «Créditos y licencias» (enlace en el pie) sale de `_data/licencias.yml`. Si se añade a la web una librería, una tipografía, un mapa de fondo o una fuente de datos, hay que añadirla ahí; si es una librería o una tipografía, también se descarga el texto de su licencia en `.github/workflows/pages.yml`.
+
 ## Diseño
 
 Colores, tipografías y tamaños están en `_sass/_variables.scss`. El resto de estilos, en `assets/css/main.scss`.

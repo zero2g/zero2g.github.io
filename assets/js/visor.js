@@ -31,6 +31,7 @@
   /* ---------------- Estado ---------------- */
   var S = { tema: null, suelo: 'd', intensidad: '8', resaltar: {} };
   var mapa = null, listo = false, ciudad = null;
+  var esDemo = false; // capa de demostración: sus edificios no llevan el crédito del Catastro
   var FC = VACIO, feats = [], temas = [], tema = null, extras = [], refCampo = null;
 
   /* ---------------- Temas disponibles para la capa ---------------- */
@@ -295,14 +296,14 @@
     // Gris claro de Esri, el mismo del mapa de España (sin clave de API)
     gris: function () {
       return { version: 8, sources: {
-          base: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 16, attribution: 'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap' },
+          base: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 16, attribution: 'Powered by <a href="https://www.esri.com">Esri</a> | Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, and the GIS user community' },
           ref: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 16 } },
         layers: [{ id: 'fondo', type: 'background', paint: { 'background-color': '#eef0f3' } }, { id: 'base', type: 'raster', source: 'base' }, { id: 'ref', type: 'raster', source: 'ref' }] };
     },
     claro: function () { return estiloVectorial('positron'); },
     osm: function () { return raster('https://tile.openstreetmap.org/{z}/{x}/{y}.png', 19, '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'); },
-    ign: function () { return raster('https://www.ign.es/wmts/ign-base?request=GetTile&service=WMTS&version=1.0.0&layer=IGNBaseTodo&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}', 20, '© <a href="https://www.ign.es">IGN</a>'); },
-    pnoa: function () { return raster('https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&version=1.0.0&layer=OI.OrthoimageCoverage&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}', 20, 'PNOA © <a href="https://www.ign.es">IGN</a>'); },
+    ign: function () { return raster('https://www.ign.es/wmts/ign-base?request=GetTile&service=WMTS&version=1.0.0&layer=IGNBaseTodo&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}', 20, '<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC-BY 4.0</a> <a href="https://www.scne.es">scne.es</a> IGN'); },
+    pnoa: function () { return raster('https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&version=1.0.0&layer=OI.OrthoimageCoverage&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}', 20, 'PNOA <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC-BY 4.0</a> <a href="https://www.scne.es">scne.es</a>'); },
     ninguno: function () { return { version: 8, sources: {}, layers: [{ id: 'fondo', type: 'background', paint: { 'background-color': '#eef0f3' } }] }; }
   };
   var cacheEstilos = {};
@@ -336,7 +337,7 @@
         mapa.addLayer({ id: id, type: 'line', source: id, layout: { visibility: x.on ? 'visible' : 'none' }, paint: { 'line-color': x.color, 'line-width': 2, 'line-dasharray': [3, 2] } });
       }
     });
-    mapa.addSource('edificios', { type: 'geojson', data: FC });
+    mapa.addSource('edificios', { type: 'geojson', data: FC, attribution: esDemo ? '' : T.credito_edificios });
     mapa.addSource('seleccion', { type: 'geojson', data: VACIO });
     var altura = ['coalesce', ['get', 'altura_m'], ['get', 'lidar_height_m'], ['*', ['coalesce', ['get', 'plantas'], ['get', 'storeys'], 1], 3], 3];
     mapa.addLayer({ id: 'ed-2d', type: 'fill', source: 'edificios', paint: { 'fill-color': NA, 'fill-opacity': opacidad() } });
@@ -436,16 +437,18 @@
     $('visor-cerrar').focus();
     if (!mapa) crearMapa(); else setTimeout(function () { mapa.resize(); }, 50);
 
+    var deDemo = false;
     cargarCapas(c).then(function (capas) {
       descargar.href = base + '/assets/gpkg/' + c.id + '.gpkg';
       descargar.classList.remove('desactivado'); descargar.textContent = T.descargar;
       return capas;
     }).catch(function () {
+      deDemo = true;
       $('v-aviso').textContent = T.demo_aviso; $('v-aviso').hidden = false;
       return [{ nombre: T.demo_capa, geometria: 'Polygon', datos: demo(c) }];
     }).then(function (capas) {
       if (ciudad !== c) return;
-      S.resaltar = {};
+      S.resaltar = {}; esDemo = deDemo;
       prepararDatos(capas);
       var lim = limites(FC);
       ponerFondo($('visor-fondo').value).then(function () {

@@ -1,0 +1,83 @@
+# Créditos y licencias (páginas /licencias/ y /en/licences/).
+# Si se añade una librería, una tipografía, un mapa de fondo o una fuente de datos a la web, añádela aquí.
+# "archivo" es el texto completo de la licencia: se descarga al publicar (ver .github/workflows/pages.yml).
+
+librerias:
+  - nombre: Leaflet
+    web: https://leafletjs.com
+    licencia: BSD 2-Clause
+    autoria: "© 2010–2023 Volodymyr Agafonkin · © 2010–2011 CloudMade"
+    archivo: /assets/licencias/leaflet.txt
+    uso: { es: "Mapa de España y mapa de contacto", en: "Map of Spain and contact map" }
+  - nombre: MapLibre GL JS
+    web: https://maplibre.org
+    licencia: BSD 3-Clause
+    autoria: "© 2023 MapLibre contributors · © 2020 Mapbox"
+    archivo: /assets/licencias/maplibre-gl.txt
+    uso: { es: "Visor de capas de cada ciudad", en: "Layer viewer of each city" }
+
+tipografias:
+  - nombre: Tiny5
+    web: https://github.com/Gissio/font_tiny5
+    licencia: SIL Open Font License 1.1
+    autoria: "© 2022–2024 The Tiny5 Project Authors"
+    archivo: /assets/licencias/tiny5.txt
+    uso: { es: "Logotipo", en: "Logo" }
+  - nombre: Space Grotesk
+    web: https://github.com/floriankarsten/space-grotesk
+    licencia: SIL Open Font License 1.1
+    autoria: "© 2020 The Space Grotesk Project Authors"
+    archivo: /assets/licencias/space-grotesk.txt
+    uso: { es: "Títulos", en: "Headings" }
+  - nombre: Montserrat
+    web: https://github.com/JulietaUla/Montserrat
+    licencia: SIL Open Font License 1.1
+    autoria: "© 2024 The Montserrat.Git Project Authors"
+    archivo: /assets/licencias/montserrat.txt
+    uso: { es: "Textos", en: "Body text" }
+
+mapas:
+  - nombre: { es: "Gris de Esri", en: "Esri grey" }
+    credito: 'Powered by <a href="https://www.esri.com">Esri</a>. Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community'
+  - nombre: { es: "OpenStreetMap", en: "OpenStreetMap" }
+    credito: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>'
+  - nombre: { es: "OpenFreeMap (claro)", en: "OpenFreeMap (light)" }
+    credito: '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://openmaptiles.org">OpenMapTiles</a>. Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  - nombre: { es: "Mapa base del IGN", en: "IGN base map" }
+    credito: '<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC-BY 4.0</a> <a href="https://www.scne.es">scne.es</a>. Instituto Geográfico Nacional'
+  - nombre: { es: "Ortofoto PNOA", en: "PNOA orthophoto" }
+    credito: 'PNOA <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC-BY 4.0</a> <a href="https://www.scne.es">scne.es</a>. Instituto Geográfico Nacional'
+
+textos:
+  es:
+    librerias: "Programas"
+    librerias_intro: "Librerías de código abierto que se sirven desde esta web."
+    tipografias: "Tipografías"
+    mapas: "Mapas de fondo"
+    datos: "Datos de los edificios"
+    datos_texto: >-
+      Las bases de datos de edificios son una elaboración propia del grupo zero2g a partir de información de la
+      <a href="https://www.sedecatastro.gob.es">Dirección General del Catastro</a>, transformada y completada con
+      planos de proyecto, inspecciones y el cálculo de vulnerabilidad. No son cartografía catastral oficial ni la sustituyen.
+      Las fotos de fachada de la ficha se cargan directamente desde los servicios del Catastro.
+    col_nombre: "Nombre"
+    col_uso: "Uso"
+    col_licencia: "Licencia"
+    col_autoria: "Autoría"
+    col_credito: "Crédito"
+  en:
+    librerias: "Software"
+    librerias_intro: "Open-source libraries served from this website."
+    tipografias: "Fonts"
+    mapas: "Base maps"
+    datos: "Building data"
+    datos_texto: >-
+      The building databases are the zero2g group's own work, based on information from the Spanish Cadastre
+      (<a href="https://www.sedecatastro.gob.es">Dirección General del Catastro</a>), transformed and completed with
+      design drawings, inspections and the vulnerability calculation. They are not official cadastral mapping and do not replace it.
+      The façade photos in each building record are loaded directly from the Cadastre's services.
+    col_nombre: "Name"
+    col_uso: "Used for"
+    col_licencia: "Licence"
+    col_autoria: "Copyright"
+    col_credito: "Credit"
