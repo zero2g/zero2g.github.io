@@ -10,7 +10,8 @@
     <div>
       {% if p.contacto.email != "" %}<a href="mailto:{{ p.contacto.email }}">{{ p.contacto.email }}</a><br>{% endif %}
       {% if p.contacto.direccion != "" %}{{ p.contacto.direccion }}<br>{% endif %}
-      <a href="{{ T.contacto_url | relative_url }}">{{ T.contacto }}</a>
+      <a href="{{ T.contacto_url | relative_url }}">{{ T.contacto }}</a><br>
+      <a href="{{ T.licencias_url | relative_url }}">{{ T.licencias }}</a>
     </div>
   </div>
   {%- assign ftexto = p.financiacion.texto[L] -%}

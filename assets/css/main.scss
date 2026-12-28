@@ -160,6 +160,12 @@ figure.ancha { margin: 2em 0; }
   img { height: 48px; width: auto; background: #fff; padding: 6px; border-radius: 4px; }
 }
 
+// ---------- Créditos y licencias
+.tabla-licencias { overflow-x: auto;
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .6em .8em .6em 0; border-bottom: 1px solid $color-linea; }
+}
+
 // ---------- Salvapantallas de entrada (risografía)
 html.con-salvapantallas, html.con-salvapantallas body { overflow: hidden; }
 .salvapantallas {

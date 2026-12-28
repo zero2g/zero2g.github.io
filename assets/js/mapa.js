@@ -38,14 +38,10 @@
   mapa.on('click focus', function () { mapa.scrollWheelZoom.enable(); });
   mapa.getContainer().addEventListener('mouseleave', function () { mapa.scrollWheelZoom.disable(); });
 
-  // Mapa base gris claro (Esri Light Gray, sin clave de API), como el de referencia
+  // Mapa base gris del IGN (CC-BY 4.0, sin clave de API)
   function fondoGris() {
-    return L.layerGroup([
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 16, maxNativeZoom: 16, attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap' }),
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 16, maxNativeZoom: 16 })
-    ]);
+    return L.tileLayer('https://www.ign.es/wmts/ign-base?request=GetTile&service=WMTS&version=1.0.0&layer=IGNBase-gris&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}', {
+      maxZoom: 16, attribution: '<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC-BY 4.0</a> <a href="https://www.scne.es">scne.es</a> IGN' });
   }
   fondoGris().addTo(mapa);
 

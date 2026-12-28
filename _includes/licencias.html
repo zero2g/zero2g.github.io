@@ -1,0 +1,29 @@
+{%- comment -%} Créditos y licencias (ES/EN). Datos en _data/licencias.yml. {%- endcomment -%}
+{%- assign L = page.lang | default: "es" -%}
+{%- assign D = site.data.licencias -%}
+{%- assign TL = D.textos[L] -%}
+{%- assign bloques = "librerias,tipografias" | split: "," -%}
+{% for b in bloques %}
+<h2>{{ TL[b] }}</h2>
+{% if b == "librerias" %}<p>{{ TL.librerias_intro }}</p>{% endif %}
+<div class="tabla-licencias"><table>
+  <thead><tr><th>{{ TL.col_nombre }}</th><th>{{ TL.col_uso }}</th><th>{{ TL.col_licencia }}</th><th>{{ TL.col_autoria }}</th></tr></thead>
+  <tbody>
+  {% for i in D[b] %}<tr>
+    <td><a href="{{ i.web }}">{{ i.nombre }}</a></td>
+    <td>{{ i.uso[L] }}</td>
+    <td><a href="{{ i.archivo | relative_url }}">{{ i.licencia }}</a></td>
+    <td>{{ i.autoria }}</td>
+  </tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endfor %}
+<h2>{{ TL.mapas }}</h2>
+<div class="tabla-licencias"><table>
+  <thead><tr><th>{{ TL.col_nombre }}</th><th>{{ TL.col_credito }}</th></tr></thead>
+  <tbody>
+  {% for i in D.mapas %}<tr><td>{{ i.nombre[L] }}</td><td>{{ i.credito }}</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+<h2>{{ TL.datos }}</h2>
+<p>{{ TL.datos_texto }}</p>

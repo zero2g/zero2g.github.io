@@ -8,6 +8,8 @@ es:
   contacto: "Contacto"
   inicio_url: "/"
   contacto_url: "/contacto/"
+  licencias: "Créditos y licencias"
+  licencias_url: "/licencias/"
   proyecto: "proyecto"
   proyecto_actual: "Proyecto actual"
   contacto_pagina:
@@ -106,6 +108,7 @@ es:
     en_colapso: "en colapso"
     modificadores_nota: "Valores numéricos que suma o resta el método al índice base. Rojo: suben la vulnerabilidad; verde: la bajan."
     todos_atributos: "Todos los atributos"
+    credito_edificios: "Edificios: zero2g a partir de datos de la Dirección General del Catastro"
     ampliar: "Acercar"
   idioma_otro: "EN"
   idioma_otro_nombre: "English"
@@ -118,6 +121,8 @@ en:
   contacto: "Contact"
   inicio_url: "/en/"
   contacto_url: "/en/contact/"
+  licencias: "Credits and licences"
+  licencias_url: "/en/licences/"
   proyecto: "project"
   proyecto_actual: "Current project"
   contacto_pagina:
@@ -216,6 +221,7 @@ en:
     en_colapso: "collapsed"
     modificadores_nota: "Numerical values the method adds to or subtracts from the base index. Red: they raise vulnerability; green: they lower it."
     todos_atributos: "All attributes"
+    credito_edificios: "Buildings: zero2g, based on data from the Dirección General del Catastro"
     ampliar: "Zoom in"
   idioma_otro: "ES"
   idioma_otro_nombre: "Español"

@@ -50,6 +50,16 @@ jobs:
           base=https://unpkg.com/maplibre-gl@4.7.1/dist
           curl -fsSL -o assets/vendor/maplibre/maplibre-gl.js  $base/maplibre-gl.js
           curl -fsSL -o assets/vendor/maplibre/maplibre-gl.css $base/maplibre-gl.css
+      # Textos de las licencias de lo anterior: hay que distribuirlos junto con los archivos (página /licencias/)
+      - name: Descargar textos de las licencias
+        run: |
+          mkdir -p assets/licencias
+          curl -fsSL -o assets/licencias/leaflet.txt        https://unpkg.com/leaflet@1.9.4/LICENSE
+          curl -fsSL -o assets/licencias/maplibre-gl.txt    https://unpkg.com/maplibre-gl@4.7.1/dist/LICENSE.txt
+          for f in tiny5 space-grotesk montserrat; do
+            curl -fsSL -o assets/licencias/$f.txt https://cdn.jsdelivr.net/npm/@fontsource/$f@latest/LICENSE
+          done
+          head -n 3 assets/licencias/*.txt
       # Geopackages de las ciudades (assets/gpkg/*.gpkg) -> capas GeoJSON para el visor del mapa
       - name: Convertir geopackages
         run: |
