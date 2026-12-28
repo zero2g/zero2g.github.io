@@ -37,13 +37,11 @@ tipografias:
     uso: { es: "Textos", en: "Body text" }
 
 mapas:
-  - nombre: { es: "Gris de Esri", en: "Esri grey" }
-    credito: 'Powered by <a href="https://www.esri.com">Esri</a>. Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community'
   - nombre: { es: "OpenStreetMap", en: "OpenStreetMap" }
     credito: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>'
   - nombre: { es: "OpenFreeMap (claro)", en: "OpenFreeMap (light)" }
     credito: '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://openmaptiles.org">OpenMapTiles</a>. Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  - nombre: { es: "Mapa base del IGN", en: "IGN base map" }
+  - nombre: { es: "Mapa base y mapa gris del IGN", en: "IGN base map and grey map" }
     credito: '<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC-BY 4.0</a> <a href="https://www.scne.es">scne.es</a>. Instituto Geográfico Nacional'
   - nombre: { es: "Ortofoto PNOA", en: "PNOA orthophoto" }
     credito: 'PNOA <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC-BY 4.0</a> <a href="https://www.scne.es">scne.es</a>. Instituto Geográfico Nacional'

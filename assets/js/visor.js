@@ -293,13 +293,8 @@
       layers: [{ id: 'fondo', type: 'background', paint: { 'background-color': '#eef0f3' } }, { id: 'r', type: 'raster', source: 'r' }] };
   };
   var FONDOS = {
-    // Gris claro de Esri, el mismo del mapa de España (sin clave de API)
-    gris: function () {
-      return { version: 8, sources: {
-          base: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 16, attribution: 'Powered by <a href="https://www.esri.com">Esri</a> | Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, and the GIS user community' },
-          ref: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 16 } },
-        layers: [{ id: 'fondo', type: 'background', paint: { 'background-color': '#eef0f3' } }, { id: 'base', type: 'raster', source: 'base' }, { id: 'ref', type: 'raster', source: 'ref' }] };
-    },
+    // Gris del IGN, el mismo del mapa de España (sin clave de API)
+    gris: function () { return raster('https://www.ign.es/wmts/ign-base?request=GetTile&service=WMTS&version=1.0.0&layer=IGNBase-gris&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}', 20, '<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC-BY 4.0</a> <a href="https://www.scne.es">scne.es</a> IGN'); },
     claro: function () { return estiloVectorial('positron'); },
     osm: function () { return raster('https://tile.openstreetmap.org/{z}/{x}/{y}.png', 19, '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'); },
     ign: function () { return raster('https://www.ign.es/wmts/ign-base?request=GetTile&service=WMTS&version=1.0.0&layer=IGNBaseTodo&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}', 20, '<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC-BY 4.0</a> <a href="https://www.scne.es">scne.es</a> IGN'); },
